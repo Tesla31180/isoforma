@@ -1,0 +1,140 @@
+
+<div class="head">
+  <img src="../tools/assets/orca_thermal_icone.svg" alt="">
+  <div>
+    <h1>IsoForma</h1>
+    <div class="tag">Printed parts at the right size, without repeated trials. Plugin for OrcaSlicer 2.5.</div>
+  </div>
+</div>
+
+<p class="lead">Plastic shrinks as it cools. IsoForma works out, for every point of your part, how far it will move, and prints it the opposite way in advance. Once cold, the part has the shape and dimensions of your 3D model. It is automatic: you export your G-code as usual.</p>
+
+<h2>The problem</h2>
+<div class="row">
+  <div class="card">
+    <svg viewBox="0 0 160 100">
+      <rect x="30" y="18" width="100" height="70" fill="none" stroke="#5b6575" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="M40 26 L120 26 L126 88 L34 88 Z" fill="#3d9be9" opacity="0.85"/>
+      <line x1="10" y1="88" x2="150" y2="88" stroke="#1d2430" stroke-width="3"/>
+      <text x="80" y="12" text-anchor="middle" font-size="9" fill="#5b6575">3D model (dotted)</text>
+    </svg>
+    <b>The part shrinks</b>
+    <span>The top shrinks more than the bottom, which stays stuck to the bed: the part comes out as a trapezoid.</span>
+  </div>
+  <div class="card">
+    <svg viewBox="0 0 160 100">
+      <rect x="25" y="15" width="110" height="75" rx="4" fill="#3d9be9" opacity="0.85"/>
+      <circle cx="80" cy="52" r="26" fill="#fff" stroke="#5b6575" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="80" cy="52" r="21" fill="#fff"/>
+      <rect x="74" y="0" width="12" height="100" fill="#ff7a3d" opacity="0.9" rx="2"/>
+    </svg>
+    <b>Holes are too small</b>
+    <span>A screw, a shaft or a bearing no longer fits, or has to be forced.</span>
+  </div>
+  <div class="card">
+    <svg viewBox="0 0 160 100">
+      <rect x="18" y="30" width="56" height="50" fill="#3d9be9" opacity="0.85"/>
+      <rect x="88" y="30" width="56" height="50" fill="#3d9be9" opacity="0.85"/>
+      <path d="M74 55 H88" stroke="#ff7a3d" stroke-width="3"/>
+      <text x="80" y="22" text-anchor="middle" font-size="18" fill="#ff7a3d" font-weight="700">?</text>
+    </svg>
+    <b>Fixing by trial and error</b>
+    <span>You print, measure, adjust the model… and start again for each material.</span>
+  </div>
+</div>
+
+<h2>What the plugin does</h2>
+<div class="two">
+  <div>
+    <svg viewBox="0 0 330 130" width="100%" style="max-height:34mm">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d2430"/></marker></defs>
+      <path d="M20 22 Q70 8 120 22 Q132 66 124 110 L16 110 Q8 66 20 22 Z" fill="#ff7a3d" opacity="0.9"/>
+      <rect x="25" y="22" width="90" height="88" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/>
+      <line x1="0" y1="110" x2="140" y2="110" stroke="#1d2430" stroke-width="3"/>
+      <text x="72" y="126" text-anchor="middle" font-size="10" fill="#1d2430">hot, pre-deformed</text>
+      <path d="M150 66 H182" stroke="#1d2430" stroke-width="2.5" marker-end="url(#ar)"/>
+      <text x="166" y="56" text-anchor="middle" font-size="9" fill="#5b6575">cools down</text>
+      <rect x="205" y="22" width="90" height="88" fill="#3d9be9" opacity="0.9"/>
+      <line x1="190" y1="110" x2="310" y2="110" stroke="#1d2430" stroke-width="3"/>
+      <text x="250" y="126" text-anchor="middle" font-size="10" fill="#1d2430">cold: the right shape</text>
+    </svg>
+  </div>
+  <div>
+    <p>It works like noise-cancelling headphones: you create the opposite of the defect so that it cancels out. The plugin prints the part slightly larger where it is going to shrink, and more so where it will shrink more (usually towards the top, where the bed no longer holds it).</p>
+    <p>It does not settle for a single percentage like Orca's “Shrinkage” setting: the correction is calculated <b>point by point and layer by layer</b>, from the shape of your part and the way it is printed. It also corrects the bottom and the top that stick out, rounds that come out too small, and the height lost to the squished first layer. Supports count for their heat and their contact, without being computed like the part.</p>
+  </div>
+</div>
+
+<div class="steps">
+  <div class="step"><span class="n">1</span><b>It reads your G-code</b><br>Material, nozzle and bed temperatures, enclosure, fan, and the order in which every line is laid down.</div>
+  <div class="step"><span class="n">2</span><b>It simulates the cooling</b><br>How heat flows during the print, when each piece sets, and how much it shrinks.</div>
+  <div class="step"><span class="n">3</span><b>It corrects the toolpath</b><br>Every point is moved opposite to the predicted movement. The corrected G-code replaces the original.</div>
+</div>
+
+<div class="never"><b>Good to know:</b> the correction is calculated when the G-code is exported, which takes longer (a few seconds to a few minutes, see page 2). <b>What it never touches</b>: speeds, temperatures, fan, retraction. Only the position of the lines changes (and the flow, just enough to follow). Your print quality stays the same.</div>
+
+<h2>Why it is useful</h2>
+<ul>
+  <li><b>Right dimensions and straight walls the first time</b>: mechanical parts, press fits, enclosures.</li>
+  <li><b>Rounds and holes at the right size</b>: the smaller a round is, the tighter it comes out. The plugin moves each curved wall out by what is needed.</li>
+  <li><b>It improves with you</b>: if you measure your prints, it learns the exact behaviour of each of your filaments and of your printer.</li>
+  <li><b>Any part, any material</b> (PLA, PETG, ABS, ASA, PC, nylon, PP, fibre-filled), open or enclosed printer.</li>
+</ul>
+
+<div class="p2">
+<h2 class="pb">Installing</h2>
+<ol>
+  <li>In Orca: <b>Plugins &gt; Install plugin</b>, or copy <code>orca_thermal.py</code> into an <code>orca_thermal</code> folder inside Orca's <code>orca_plugins</code> folder.</li>
+  <li>Turn the plugin on in the <b>Plugins</b> window. On first launch, Orca installs what it needs by itself (NumPy, Internet is needed once). Otherwise it switches to the quick calculation and says so.</li>
+  <li>In your printer profile, check two settings: <b>relative extrusion</b> on (“Use relative E distances”) and <b>Arc fitting</b> off.</li>
+  <li>If you have an <b>X-Y compensation</b> of holes or contours in Orca, set it back to 0: the plugin takes care of it, otherwise the correction would be done twice.</li>
+</ol>
+
+<h2>Using it</h2>
+<p><b>Nothing to fill in to get started.</b> Slice and export your G-code as usual: the plugin works at export time and writes a report of what it did. <b>English or French</b>: its texts follow Orca's language, or the one picked in the “Language” menu at the top right of the Measurements tab.</p>
+<div class="time">
+  <b>⏱ Exporting the G-code takes longer: this is normal.</b> Slicing is as fast as before; it is when you export or send the G-code that the plugin simulates the whole print. Meanwhile Orca waits: do not interrupt it, it is not frozen. Times measured with the full simulation:
+  <table>
+    <tr><th>Part</th><th>Print time</th><th>Time added to the export</th></tr>
+    <tr><td>Small cube</td><td>40 min</td><td>about 5 s</td></tr>
+    <tr><td>150 mm calibration part</td><td>4 h</td><td>under 1 min</td></tr>
+    <tr><td>Large storage box</td><td>9 h</td><td>about 2.5 min</td></tr>
+    <tr><td>Very large part</td><td>several tens of hours</td><td>8 min or more</td></tr>
+  </table>
+  <span class="small">The time depends mostly on the print time and on your computer. In a hurry? “Quick calculation” (advanced settings): a few seconds, slightly less accurate. Or turn the plugin off for an export that does not need exact dimensions.</span>
+</div>
+<p>The settings are in <b>Plugins &gt; IsoForma &gt; Config</b>:</p>
+<table>
+  <tr><th style="width:30%">Setting</th><th>What it is for</th></tr>
+  <tr><td>Plugin on</td><td>Turns the correction on or off, without uninstalling.</td></tr>
+  <tr><td>Room temperature</td><td>The temperature of your workshop. The part shrinks down to this temperature: it is the most important setting.</td></tr>
+  <tr><td>Printer</td><td>“From Orca” (default), “Open” or “Closed (enclosure)”. For an enclosure, give its temperature.</td></tr>
+  <tr><td>Material</td><td>Read from your filament profile. Change it only if the plugin gets it wrong.</td></tr>
+  <tr><td>Advanced settings</td><td>Quick calculation or full simulation, fineness, material properties. Leave as is: it is automatic.</td></tr>
+  <tr><td>Manual corrections</td><td>Optional: widen or tighten walls and holes between two heights, on top of the automatic correction.</td></tr>
+  <tr><td>Last report</td><td>What the plugin read and decided at the last export.</td></tr>
+</table>
+
+<h2>Making it even more accurate: your readings</h2>
+<div class="two wide">
+  <div>
+    <p>Without readings, the plugin uses physics and published material values. For it to know <b>your</b> filament and <b>your</b> printer:</p>
+    <ol>
+      <li>Print the <b>test part</b>: <code>isoforma_piece_test.stl</code>, created by the plugin (“Load the test part into Orca” button in the tab, or Ctrl+I). A single one per filament.</li>
+      <li><b>Wait at least 1 hour</b> for it to cool down, then <b>take your time</b> to measure it with a caliper: the <b>IsoForma Measurements</b> tab, at the top of Orca's window, shows on a drawing where to measure (12 dimensions).</li>
+      <li>Click <b>Save and learn</b>. The plugin adjusts its calculation right away, and tells you if it sees a setting to change (first layer, compensation done twice…).</li>
+      <li>After that, <b>keep going from time to time</b>: measure one of your parts with its <b>measuring plan</b>. The simulation gets more and more accurate, and the <b>“Checked error”</b> in the tab goes down over time.</li>
+    </ol>
+    <p>This single part is enough for a successful first try on your parts. Measuring more throws nothing off. Cancelled print: “Remove from the list”; printer changed: “Start from scratch”.</p>
+  </div>
+  <div>
+    <img class="shot" src="piece_test_unique_en.png" alt="The test part: thin-walled box around a stepped column">
+    <p class="small" style="text-align:center;margin-top:1mm">The test part: a thin-walled box (86 mm) around a stepped column, 70, 30 and 15 mm rounds and a 45 mm square. It teaches thin walls, solid parts, rounds and edges.</p>
+  </div>
+</div>
+
+<p class="small">Detailed guide: <b>Measuring guide</b> pane of the same tab. Version 0.17.8, tuned on one printer and one PLA (dimensions from 40 to 120 mm within about 0.02 mm); nylon, PP and filled materials not yet checked on a real part.</p>
+
+</div>
+</body>
+</html>

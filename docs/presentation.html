@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>IsoForma – Présentation</title>
+<style>
+  @page { size: A4; margin: 12mm 13mm 12mm 13mm; }
+  :root { --ink:#1d2430; --muted:#5b6575; --line:#dde2ea; --hot:#ff7a3d; --cold:#3d9be9; --soft:#f6f3ef; --dark:#1b1e24; }
+  * { box-sizing: border-box; }
+  body { font-family: "DejaVu Sans", "Noto Sans", Arial, sans-serif; color: var(--ink); font-size: 8.9pt; line-height: 1.36; margin: 0; }
+  h1 { font-size: 22pt; margin: 0; letter-spacing: -0.4px; }
+  h2 { font-size: 11.5pt; margin: 3mm 0 1.5mm; padding-bottom: 1mm; border-bottom: 2px solid var(--hot); break-after: avoid; }
+  h3 { font-size: 10.2pt; margin: 2.5mm 0 1mm; }
+  p { margin: 0 0 1.8mm; }
+  ul, ol { margin: 0 0 2mm 0; padding-left: 5mm; }
+  li { margin: 0 0 0.9mm; }
+  .head { display: flex; align-items: center; gap: 5mm; margin-bottom: 3mm; }
+  .head img { width: 19mm; height: 19mm; }
+  .tag { color: var(--muted); font-size: 11pt; margin-top: 1mm; }
+  .lead { font-size: 9.8pt; background: var(--soft); border-left: 3px solid var(--hot); padding: 2.5mm 3.5mm; margin: 0 0 2mm; }
+  .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; margin: 2mm 0; }
+  .card { border: 1px solid var(--line); border-radius: 3mm; padding: 2.5mm; text-align: center; break-inside: avoid; }
+  .card svg { width: 100%; height: 22mm; }
+  .card b { display: block; margin-top: 1mm; font-size: 9.8pt; }
+  .card span { color: var(--muted); font-size: 8.6pt; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 1mm 0 2mm; }
+  .step { background: var(--soft); border-radius: 3mm; padding: 2.5mm 3mm; }
+  .step .n { display: inline-block; width: 6mm; height: 6mm; border-radius: 50%; background: var(--dark); color: #fff; text-align: center; line-height: 6mm; font-weight: 700; font-size: 9pt; margin-right: 1.5mm; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .two.wide { grid-template-columns: 2.8fr 1fr; }
+  table { border-collapse: collapse; width: 100%; font-size: 8.7pt; margin: 1mm 0 2mm; }
+  th, td { border-bottom: 1px solid var(--line); padding: 0.8mm 1.5mm; text-align: left; vertical-align: top; }
+  th { background: #eef1f5; }
+  td:first-child { font-weight: 700; white-space: nowrap; }
+  .never { border: 1.5px dashed var(--cold); border-radius: 3mm; padding: 2mm 3mm; margin: 2mm 0; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.4pt; background: #eef1f5; padding: 0 1mm; border-radius: 2px; }
+  .small { font-size: 8.3pt; color: var(--muted); }
+  .pb { break-before: page; }
+  .time { border: 2px solid var(--hot); border-radius: 3mm; padding: 2.5mm 3.5mm; margin: 2mm 0; background: #fff6f0; break-inside: avoid; }
+  .time table { margin: 1.5mm 0 1mm; }
+  .time td:first-child { font-weight: 400; }
+  .p2 { font-size: 8.4pt; line-height: 1.3; }
+  .p2 h2 { margin-top: 2.2mm; }
+  .p2 li { margin-bottom: 0.4mm; }
+  .p2 table { font-size: 8pt; }
+  .shot { width: 100%; border: 1px solid var(--line); border-radius: 2mm; }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <img src="../tools/assets/orca_thermal_icone.svg" alt="">
+  <div>
+    <h1>IsoForma</h1>
+    <div class="tag">Des pièces imprimées à la bonne cote, sans essais à répétition. Plugin pour OrcaSlicer 2.5.</div>
+  </div>
+</div>
+
+<p class="lead">Le plastique se rétracte en refroidissant. IsoForma calcule, pour chaque point de ta pièce, de combien il va bouger, et l'imprime d'avance à l'opposé. Une fois froide, la pièce a la forme et les dimensions de ton modèle 3D. C'est automatique : tu exportes ton G-code comme d'habitude.</p>
+
+<h2>Le problème</h2>
+<div class="row">
+  <div class="card">
+    <svg viewBox="0 0 160 100">
+      <rect x="30" y="18" width="100" height="70" fill="none" stroke="#5b6575" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="M40 26 L120 26 L126 88 L34 88 Z" fill="#3d9be9" opacity="0.85"/>
+      <line x1="10" y1="88" x2="150" y2="88" stroke="#1d2430" stroke-width="3"/>
+      <text x="80" y="12" text-anchor="middle" font-size="9" fill="#5b6575">modèle 3D (pointillés)</text>
+    </svg>
+    <b>La pièce rétrécit</b>
+    <span>Le haut rétrécit plus que le bas, qui reste collé au plateau : la pièce sort en trapèze.</span>
+  </div>
+  <div class="card">
+    <svg viewBox="0 0 160 100">
+      <rect x="25" y="15" width="110" height="75" rx="4" fill="#3d9be9" opacity="0.85"/>
+      <circle cx="80" cy="52" r="26" fill="#fff" stroke="#5b6575" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="80" cy="52" r="21" fill="#fff"/>
+      <rect x="74" y="0" width="12" height="100" fill="#ff7a3d" opacity="0.9" rx="2"/>
+      
+    </svg>
+    <b>Les trous sont trop petits</b>
+    <span>Une vis, un axe ou un roulement ne rentre plus, ou force.</span>
+  </div>
+  <div class="card">
+    <svg viewBox="0 0 160 100">
+      <rect x="18" y="30" width="56" height="50" fill="#3d9be9" opacity="0.85"/>
+      <rect x="88" y="30" width="56" height="50" fill="#3d9be9" opacity="0.85"/>
+      <path d="M74 55 H88" stroke="#ff7a3d" stroke-width="3"/>
+      <text x="80" y="22" text-anchor="middle" font-size="18" fill="#ff7a3d" font-weight="700">?</text>
+    </svg>
+    <b>On corrige à tâtons</b>
+    <span>On imprime, on mesure, on retouche le modèle… et on recommence pour chaque matière.</span>
+  </div>
+</div>
+
+<h2>Ce que fait le plugin</h2>
+<div class="two">
+  <div>
+    <svg viewBox="0 0 330 130" width="100%" style="max-height:34mm">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d2430"/></marker></defs>
+      <path d="M20 22 Q70 8 120 22 Q132 66 124 110 L16 110 Q8 66 20 22 Z" fill="#ff7a3d" opacity="0.9"/>
+      <rect x="25" y="22" width="90" height="88" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/>
+      <line x1="0" y1="110" x2="140" y2="110" stroke="#1d2430" stroke-width="3"/>
+      <text x="72" y="126" text-anchor="middle" font-size="10" fill="#1d2430">chaude, pré-déformée</text>
+      <path d="M150 66 H182" stroke="#1d2430" stroke-width="2.5" marker-end="url(#ar)"/>
+      <text x="166" y="56" text-anchor="middle" font-size="9" fill="#5b6575">refroidit</text>
+      <rect x="205" y="22" width="90" height="88" fill="#3d9be9" opacity="0.9"/>
+      <line x1="190" y1="110" x2="310" y2="110" stroke="#1d2430" stroke-width="3"/>
+      <text x="250" y="126" text-anchor="middle" font-size="10" fill="#1d2430">froide : la bonne forme</text>
+    </svg>
+  </div>
+  <div>
+    <p>C'est le principe du casque anti-bruit : on crée l'inverse du défaut pour qu'il s'annule. Le plugin imprime la pièce un peu plus grande là où elle va rétrécir, et d'autant plus là où elle rétrécira plus (souvent vers le haut, que le plateau ne tient plus).</p>
+    <p>Il ne se contente pas d'un pourcentage unique comme le réglage « Shrinkage » d'Orca : la correction est calculée <b>point par point et couche par couche</b>, selon la forme de ta pièce et la façon dont elle s'imprime. Il corrige aussi le bas et le haut qui débordent, les ronds trop petits et la hauteur perdue par l'écrasement de la première couche. Les supports comptent pour leur chaleur et leur contact, pas comme la pièce.</p>
+  </div>
+</div>
+
+<div class="steps">
+  <div class="step"><span class="n">1</span><b>Il lit ton G-code</b><br>Matière, températures de buse et de plateau, caisson, ventilateur, et l'ordre de dépôt de chaque trait.</div>
+  <div class="step"><span class="n">2</span><b>Il simule le refroidissement</b><br>Comment la chaleur circule pendant l'impression, quand chaque morceau se fige, et de combien il se rétracte.</div>
+  <div class="step"><span class="n">3</span><b>Il corrige la trajectoire</b><br>Chaque point est déplacé à l'opposé du mouvement prévu. Le G-code corrigé remplace l'original.</div>
+</div>
+
+<div class="never"><b>À savoir :</b> la correction se calcule à l'export du G-code, qui devient plus long (quelques secondes à quelques minutes, voir page 2). <b>Ce qu'il ne touche jamais</b> : vitesses, températures, ventilateur, rétraction. Seule la position des traits change (et le débit, juste assez pour suivre). Ta qualité d'impression reste la même.</div>
+
+<h2>Pourquoi c'est utile</h2>
+<ul>
+  <li><b>Des cotes justes et des parois droites du premier coup</b> : pièces mécaniques, emboîtements, boîtiers.</li>
+  <li><b>Des ronds et des trous à la bonne taille</b> : même les petits, qui sortent les plus serrés.</li>
+  <li><b>Il s'améliore avec toi</b> : si tu mesures tes impressions, il apprend tes filaments et ton imprimante.</li>
+  <li><b>Toute pièce, toute matière</b> (PLA, PETG, ABS, ASA, PC, nylon, PP, chargées de fibres), imprimante ouverte ou en caisson.</li>
+</ul>
+
+<div class="p2">
+<h2 class="pb">Installer</h2>
+<ol>
+  <li>Dans Orca : <b>Plugins &gt; Install plugin</b>, ou copie <code>orca_thermal.py</code> dans un dossier <code>orca_thermal</code> du dossier <code>orca_plugins</code> d'Orca.</li>
+  <li>Active le plugin dans la fenêtre <b>Plugins</b>. Au premier lancement, Orca installe tout seul ce dont il a besoin (NumPy, il faut Internet une fois). Sinon il passe au calcul rapide et le signale.</li>
+  <li>Dans ton profil d'imprimante, vérifie deux réglages : <b>extrusion relative</b> activée (« Use relative E distances ») et <b>Arc fitting</b> désactivé.</li>
+  <li>Si tu as une <b>compensation XY</b> des trous ou du contour dans Orca, remets-la à 0 : le plugin s'en charge, sinon la correction serait faite deux fois.</li>
+</ol>
+
+<h2>Utiliser</h2>
+<p><b>Rien à remplir pour commencer.</b> Tranche et exporte ton G-code comme d'habitude : le plugin travaille à l'export et écrit un rapport. <b>Français ou anglais</b> : la langue d'Orca, ou le menu « Langue » de l'onglet Mesures.</p>
+<div class="time">
+  <b>⏱ L'export du G-code prend plus de temps : c'est normal.</b> Le tranchage (Slice) est aussi rapide qu'avant ; c'est quand tu exportes ou envoies le G-code que le plugin simule toute l'impression. Pendant ce temps, Orca attend : ne l'interromps pas, il n'est pas bloqué. Temps mesurés avec la simulation complète :
+  <table>
+    <tr><th>Pièce</th><th>Durée d'impression</th><th>Temps ajouté à l'export</th></tr>
+    <tr><td>Petit cube</td><td>40 min</td><td>environ 5 s</td></tr>
+    <tr><td>Pièce de calibration de 150 mm</td><td>4 h</td><td>moins d'1 min</td></tr>
+    <tr><td>Grande boîte de rangement</td><td>9 h</td><td>environ 2 min 30</td></tr>
+    <tr><td>Très grosse pièce</td><td>plusieurs dizaines d'heures</td><td>8 min ou plus</td></tr>
+  </table>
+  <span class="small">Le temps dépend surtout de la durée d'impression et de ton ordinateur. Pressé ? « Calcul rapide » (réglages avancés) : quelques secondes, un peu moins précis. Ou désactive le plugin pour un export sans besoin de cotes justes.</span>
+</div>
+<p>Les réglages sont dans <b>Plugins &gt; IsoForma &gt; Config</b> :</p>
+<table>
+  <tr><th style="width:30%">Réglage</th><th>À quoi il sert</th></tr>
+  <tr><td>Plugin actif</td><td>Allume ou éteint la correction, sans désinstaller.</td></tr>
+  <tr><td>Température de la pièce</td><td>La température de ton atelier. La pièce rétrécit jusqu'à cette température : c'est le réglage le plus important.</td></tr>
+  <tr><td>Imprimante</td><td>« D'après Orca » (par défaut), « Ouverte » ou « Fermée (caisson) ». Pour un caisson, indique sa température.</td></tr>
+  <tr><td>Matière</td><td>Lue dans ton profil de filament. À changer seulement si le plugin se trompe.</td></tr>
+  <tr><td>Réglages avancés</td><td>Calcul rapide ou simulation complète, finesse, propriétés de la matière. Laisse tel quel : c'est automatique.</td></tr>
+  <tr><td>Corrections manuelles</td><td>Facultatif : élargir ou resserrer murs et trous entre deux hauteurs, en plus de l'automatique.</td></tr>
+  <tr><td>Dernier rapport</td><td>Ce que le plugin a lu et décidé au dernier export.</td></tr>
+</table>
+
+<h2>Le rendre encore plus précis : tes mesures</h2>
+<div class="two wide">
+  <div>
+    <p>Sans mesure, le plugin utilise la physique et des valeurs de matières publiées. Pour qu'il connaisse <b>ton</b> filament et <b>ton</b> imprimante :</p>
+    <ol>
+      <li>Imprime la <b>pièce test</b> <code>isoforma_piece_test.stl</code>, créée par le plugin (bouton « Charger la pièce test dans Orca » de l'onglet, ou Ctrl+I). Une seule par filament.</li>
+      <li><b>Attends au moins 1 heure</b> qu'elle refroidisse, puis <b>prends ton temps</b> pour la mesurer au pied à coulisse : l'onglet <b>IsoForma Mesures</b>, en haut de la fenêtre d'Orca, montre sur un dessin où mesurer (12 cotes).</li>
+      <li>Clique sur <b>Enregistrer et apprendre</b>. Le plugin ajuste son calcul tout de suite, et te dit s'il voit un réglage à changer (première couche, compensation en double…).</li>
+      <li>Ensuite, <b>continue de temps en temps</b> : mesure une de tes pièces avec son <b>plan de mesure</b>. La simulation devient de plus en plus juste, et l'<b>« Erreur vérifiée »</b> de l'onglet baisse avec le temps.</li>
+    </ol>
+    <p>Cette seule pièce suffit pour un premier essai réussi sur tes pièces. Mesurer plus ne dérègle rien. Impression annulée : « Retirer de la liste » ; imprimante changée : « Repartir de zéro ».</p>
+  </div>
+  <div>
+    <img class="shot" src="piece_test_unique.png" alt="La pièce test : boîte à paroi fine autour d'une colonne à étages">
+    <p class="small" style="text-align:center;margin-top:1mm">La pièce test : une boîte à paroi fine (86 mm) autour d'une colonne à étages, ronds de 70, 30 et 15 mm et carré de 45. Elle apprend les parois fines, les pièces pleines, les ronds et les bords.</p>
+  </div>
+</div>
+
+<p class="small">Guide détaillé : volet <b>Guide des mesures</b> du même onglet. Version 0.17.8, mise au point sur une imprimante et un PLA (cotes de 40 à 120 mm à environ 0,02 mm près) ; nylon, PP et matières chargées pas encore vérifiés sur pièce réelle.</p>
+
+</div>
+</body>
+</html>
