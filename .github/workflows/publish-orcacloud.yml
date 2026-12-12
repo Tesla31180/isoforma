@@ -1,0 +1,51 @@
+# Publishes each GitHub release of IsoForma to Orca Cloud (OrcaSlicer's plugin hub).
+# No token or secret is stored: the run proves it is this repository's release workflow with a
+# short-lived credential signed by GitHub (OIDC), which Orca Cloud accepts for the IsoForma listing
+# connected to this repository (Orca Cloud: Edit plugin > GitHub publishing).
+#
+# - Runs only when a release is published, never on a pull request.
+# - Uploads orca_thermal.py as committed at the release tag, named orca_thermal_any.py
+#   (Orca Cloud asks for the target system in the file name; "any" = every system).
+# - Uses no third-party action, and talks only to github.com and api.orcaslicer.com.
+# - The log shows only the HTTP status, never Orca Cloud's answer (it can carry a sharing token).
+#
+# To publish a new version: Releases > Create a new release, tag vX.Y.Z (greater than the last one).
+# The release text becomes the changelog on Orca Cloud.
+name: Publish to Orca Cloud
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    if: github.repository == 'Tesla31180/isoforma'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish the release to Orca Cloud
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 --branch "$GITHUB_REF_NAME" "https://github.com/$GITHUB_REPOSITORY" src
+          cp src/orca_thermal.py orca_thermal_any.py
+          sha256sum orca_thermal_any.py
+          oidc_token="$(curl -sS --fail \
+            -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=orcacloud" | jq -r .value)"
+          version="${GITHUB_REF_NAME#v}"
+          changelog="$(jq -r '.release.body // ""' "$GITHUB_EVENT_PATH" | head -c 4000)"
+          metadata="$(jq -cn --arg version "$version" --arg changelog "$changelog" \
+            '{version: $version} + (if $changelog == "" then {} else {changelog: $changelog} end)')"
+          status="$(curl -sS -o response.json -w '%{http_code}' \
+            -H "Authorization: Bearer $oidc_token" \
+            --form-string "metadata=$metadata" \
+            -F "files=@orca_thermal_any.py" \
+            https://api.orcaslicer.com/api/v1/plugin-publish/plugins/3bb5bae8-aa54-4cf1-aebd-df750f8fcd50/releases)"
+          echo "Orca Cloud answered $status"
+          if [ "$status" != "201" ] && [ "$status" != "200" ]; then
+            exit 1
+          fi
+          jq '{id, version, public, risk_level}' response.json || true
