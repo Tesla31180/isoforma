@@ -263,7 +263,7 @@ if orca is not None:
 
             def on_message(self, data):
                 try:
-                    reply = handle_message(data)
+                    reply = handle_message(data, post=self.post_message)
                 except Exception as e:  # ne jamais faire planter Orca
                     reply = {"type": "erreur", "message": "IsoForma : %%s" %% e}
                 try:

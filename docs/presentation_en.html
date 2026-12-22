@@ -27,7 +27,7 @@
   .step { background: var(--soft); border-radius: 3mm; padding: 2.5mm 3mm; }
   .step .n { display: inline-block; width: 6mm; height: 6mm; border-radius: 50%; background: var(--dark); color: #fff; text-align: center; line-height: 6mm; font-weight: 700; font-size: 9pt; margin-right: 1.5mm; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
-  .two.wide { grid-template-columns: 2.8fr 1fr; }
+  .two.wide { grid-template-columns: 3.3fr 1fr; }
   table { border-collapse: collapse; width: 100%; font-size: 8.7pt; margin: 1mm 0 2mm; }
   th, td { border-bottom: 1px solid var(--line); padding: 0.8mm 1.5mm; text-align: left; vertical-align: top; }
   th { background: #eef1f5; }
@@ -140,7 +140,7 @@
 </ol>
 
 <h2>Using it</h2>
-<p><b>Nothing to fill in to get started.</b> Slice and export your G-code as usual: the plugin works at export time and writes a report of what it did. <b>English or French</b>: its texts follow Orca's language, or the one picked in the “Language” menu at the top right of the Measurements tab.</p>
+<p><b>Nothing to fill in to get started.</b> Slice and export your G-code as usual: the plugin works at export time and writes a report of what it did. <b>English or French</b>: its texts follow Orca's language, or the one picked in the Settings of the tab. <b>Several parts</b>: leave at least 3 mm between them.</p>
 <div class="time">
   <b>⏱ Exporting the G-code takes longer: this is normal.</b> Slicing is as fast as before; it is when you export or send the G-code that the plugin simulates the whole print. Meanwhile Orca waits: do not interrupt it, it is not frozen. Times measured with the full simulation:
   <table>
@@ -169,20 +169,20 @@
   <div>
     <p>Without readings, the plugin uses physics and published material values. For it to know <b>your</b> filament and <b>your</b> printer:</p>
     <ol>
-      <li>Print the <b>test part</b>: <code>isoforma_piece_test.stl</code>, created by the plugin (“Load the test part into Orca” button in the tab, or Ctrl+I). A single one per filament.</li>
+      <li>Print the <b>test part</b>: <code>isoforma_piece_test.stl</code>, created by the plugin (“Load the test part into Orca” button). A single one per filament, about 48 g and 1 h 20 min.</li>
       <li><b>Wait at least 1 hour</b> for it to cool down, then <b>take your time</b> to measure it with a caliper: the <b>IsoForma Measurements</b> tab, at the top of Orca's window, shows on a drawing where to measure (12 dimensions).</li>
       <li>Click <b>Save and learn</b>. The plugin adjusts its calculation right away, and tells you if it sees a setting to change (first layer, compensation done twice…).</li>
       <li>After that, <b>keep going from time to time</b>: measure one of your parts with its <b>measuring plan</b>. The simulation gets more and more accurate, and the <b>“Checked error”</b> in the tab goes down over time.</li>
     </ol>
-    <p>This single part is enough for a successful first try on your parts. Measuring more throws nothing off. Cancelled print: “Remove from the list”; printer changed: “Start from scratch”.</p>
+    <p>This single part is enough for a successful first try on your parts. Another PLA (“wood PLA”) starts from what your PLA has learned; a material never measured, from the raw simulation. Cancelled print: “Remove from the list”; printer changed: “Start from scratch”.</p>
   </div>
   <div>
-    <img class="shot" src="piece_test_unique_en.png" alt="The test part: thin-walled box around a stepped column">
-    <p class="small" style="text-align:center;margin-top:1mm">The test part: a thin-walled box (86 mm) around a stepped column, 70, 30 and 15 mm rounds and a 45 mm square. It teaches thin walls, solid parts, rounds and edges.</p>
+    <img class="shot" style="aspect-ratio:1.27;object-fit:cover;object-position:0 0" src="piece_test_unique_en.png" alt="The test part: thin-walled box around a stepped column">
+    <p class="small" style="text-align:center;margin-top:1mm">The test part: a thin-walled box (86 mm) around a stepped column, 70, 30 and 15 mm rounds and a 45 mm square.</p>
   </div>
 </div>
 
-<p class="small">Detailed guide: <b>Measuring guide</b> pane of the same tab. Version 0.17.8, tuned on one printer and one PLA (dimensions from 40 to 120 mm within about 0.02 mm); nylon, PP and filled materials not yet checked on a real part.</p>
+<p class="small">Detailed guide: <b>Guide</b> section of the same tab. Version 0.18.0, tuned on one printer and one PLA (dimensions from 40 to 120 mm within about 0.02 mm); nylon, PP and filled materials not yet checked on a real part.</p>
 
 </div>
 </body>

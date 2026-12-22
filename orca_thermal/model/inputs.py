@@ -90,8 +90,12 @@ def gather(doc, fiche=None):
         known = True
     else:
         fam, known = family(ftype)
+        if not known:                    # type inconnu : la matiere est peut-etre dans le nom du profil
+            fam, known = family(first_name(doc.setting("filament_settings_id", "") or ""))
         inp.set("matiere", fam, "G-code (%s)" % (ftype or "?") if known else T("inconnue (%s), PLA par defaut") % ftype)
     inp.known_material = known
+    # famille pour l'apprentissage : une matiere inconnue ne prend pas ce que le PLA a appris
+    inp.famille = inp.matiere if known else (ftype or "?").upper()
     mat = MATERIALS[inp.matiere]
     inp.reference = first_name(doc.setting("filament_settings_id", "") or "")
 

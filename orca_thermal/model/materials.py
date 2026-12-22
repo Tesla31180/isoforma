@@ -19,6 +19,7 @@ aniso    : matiere chargee de fibres courtes. Les fibres se couchent dans le sen
            retrecit peu le long du trait et beaucoup en travers. (dilatation le long du trait, en
            travers dans la couche, a travers les couches), 1/K. alpha reste la moyenne dans la couche.
 """
+import re
 
 # Vitesses de cristallisation : table de Ziabicki (Fundamentals of Fibre Formation, 1976), reprise par
 # Zieminski 1986 [14] : cristallisabilite G = 1,064 k_max d = 35 K/s (PP), 6,8 K/s (PA6), 139 K/s (PA66).
@@ -107,6 +108,7 @@ ALIASES = {
     "PLA-CF": "PLA-CF", "PLA-GF": "PLA-CF",
     "PETG": "PETG", "PET": "PETG", "PETG-HF": "PETG", "PCTG": "PCTG",
     "PETG-CF": "PETG-CF", "PET-CF": "PETG-CF", "PETG-GF": "PETG-CF",
+    "PCTG-CF": "PETG-CF", "PCTG-GF": "PETG-CF",
     "ABS": "ABS", "ABS-GF": "ABS-CF", "ABS-CF": "ABS-CF", "ASA": "ASA", "ASA-CF": "ABS-CF",
     "ASA-GF": "ABS-CF", "HIPS": "HIPS",
     "PC": "PC", "PC-ABS": "PC", "PC-CF": "PC-CF", "PC-GF": "PC-CF",
@@ -128,13 +130,33 @@ def prop(mat, key, default):
     return MATERIALS.get(mat, {}).get(key, default)
 
 
+# noms reconnus n'importe ou dans le texte (PLABOIS, PLANATURAL) ; PA, PC, PP et PET, trop courts, non
+INSIDE = ("PETG", "PCTG", "NYLON", "HIPS", "PLA", "ABS", "ASA", "TPU", "WOOD", "BOIS")
+# fibres : une matiere a part, qui se retracte bien moins (PLACF, PETG CF10, PLA carbone)
+FIBRES = re.compile(r"[ _-]*(?:(?:CF|GF)\d*(?![A-Z0-9])|CARBON\w*|FIB(?:RE|ER)\w*)")
+
+
+def _plain(t):
+    """Famille d'un nom sans fibres, ou None."""
+    if t in ALIASES:
+        return ALIASES[t]
+    for k in sorted(ALIASES, key=len, reverse=True):
+        # le nom doit s'arreter la ("PLA Basic", "PETG-XY") : "PPS" n'est pas du "PP"
+        if t.startswith(k) and not t[len(k):len(k) + 1].isalnum():
+            return ALIASES[k]
+    for k in INSIDE:
+        if k in t.replace("PLASTI", ""):             # "PLASTIC" n'est pas du PLA
+            return ALIASES.get(k, "PLA")
+    return None
+
+
 def family(filament_type):
     """Famille de matiere a partir du filament_type d'Orca ; (famille, connue)."""
     t = (filament_type or "").strip().strip('"').upper()
     if t in ALIASES:
         return ALIASES[t], True
-    for k in sorted(ALIASES, key=len, reverse=True):
-        # le nom doit s'arreter la ("PLA Basic", "PETG-XY") : "PPS" n'est pas du "PP"
-        if t.startswith(k) and not t[len(k):len(k) + 1].isalnum():
-            return ALIASES[k], True
-    return "PLA", False
+    base = FIBRES.sub("", t).strip(" _-")
+    fam = _plain(base)
+    if base != t:                                    # chargee de fibres : PA6CF comme PA6-CF
+        fam = ALIASES.get(base + "-CF") or ALIASES.get("%s-CF" % fam, fam)
+    return (fam, True) if fam else ("PLA", False)

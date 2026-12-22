@@ -140,14 +140,14 @@ enregistre au meme format (Conserver le format actuel).
      de l'onglet IsoForma Mesures, ou dans Orca : Fichier > Importer > Importer 3MF/STL/STEP...
      (Ctrl+I), puis va dans ce dossier. Garde son nom : c'est grace a lui que le plugin la
      reconnait.
-   - Une boite carree de 86 mm a paroi fine (3 mm, 25 mm de haut) autour d'une colonne a etages :
-     rond de 70 mm, carre de 45 mm, ronds de 30 et 15 mm, 71 mm de haut, trou de 8 mm au centre.
+   - Une boite carree de 86 mm a paroi fine (3 mm, 10 mm de haut) autour d'une colonne a etages :
+     rond de 70 mm, carre de 45 mm, ronds de 30 et 15 mm, 44 mm de haut, trou de 8 mm au centre.
      La boite apprend les parois fines (boites, tubes), la colonne les pieces pleines et les ronds.
    - Reglages habituels de la matiere, plugin actif. Exporte, imprime, decolle-la quand le
      plateau est froid et ATTENDS AU MOINS 1 HEURE a temperature de la piece avant de mesurer :
      une piece encore tiede parait plus grande et trompe la simulation.
-   - Elle se mesure avec son plan de mesure (12 cotes), tout en haut de l'onglet Mesures,
-     partie "Piece test" : le dessin montre ou poser le pied a coulisse pour chaque cote.
+   - Elle se mesure avec son plan de mesure (12 cotes), dans la partie "Mesurer" de
+     l'onglet : le dessin montre ou poser le pied a coulisse pour chaque cote.
    - Cette seule piece suffit pour un premier essai reussi sur tes propres pieces. Ensuite,
      CONTINUE de mesurer une de tes pieces de temps en temps : la simulation devient de plus
      en plus juste, et le chiffre "Erreur verifiee" de l'onglet Mesures doit baisser avec le
@@ -176,18 +176,18 @@ enregistre au meme format (Conserver le format actuel).
      peut le tromper, c'est une erreur toujours dans le meme sens : serrer toujours trop fort,
      mesurer une piece encore tiede, un pied a coulisse mal remis a zero. Et apres un gros
      changement sur l'imprimante (plateau, buse, autre machine), les anciennes mesures
-     decrivent une imprimante qui n'existe plus : bouton "Repartir de zero" tout en bas de
-     l'onglet Mesures (l'ancien fichier est garde a cote, sous un nom date).
+     decrivent une imprimante qui n'existe plus : bouton "Repartir de zero" dans la partie
+     "Reglages" de l'onglet (l'ancien fichier est garde a cote, sous un nom date).
    - Une impression annulee attend toujours ses mesures dans la liste : bouton "Retirer de
-     la liste", a cote de la liste des impressions.
+     la liste", dans la partie "Mes impressions" de l'onglet.
 
 3. Tes propres pieces
-   Le plus simple : la partie "Tes propres pieces" de l'onglet Mesures d'Orca. A chaque
+   Le plus simple : la partie "Mesurer" de l'onglet Mesures d'Orca. A chaque
    export, le plugin y dessine un plan de mesure de chaque piece (vue de face et coupes, comme
    sur un plan de CAO) avec jusqu'a 8 cotes (12 pour la piece test) choisies pour lui apprendre le plus : endroit, sens,
-   becs exterieurs ou interieurs, et pourquoi. Tape tes lectures sous le dessin. Une cote du
-   plan que tu ne peux pas mesurer : laisse-la vide. Pour une autre cote : "Autre cote,
-   mesuree ou tu veux", sous le plan. Dans
+   becs exterieurs ou interieurs, et pourquoi. Tape tes lectures a cote du dessin. Une cote du
+   plan que tu ne peux pas mesurer : laisse-la vide. Pour une autre cote : "Ajouter une
+   cote libre", dans "Mes impressions". Dans
    mesures.csv, ajoute une ligne par cote : date, matiere, filament (nom du profil dans Orca, facultatif),
    nom de la piece dans Orca, hauteur de la mesure (mm), sens (X, Y, D pour un diametre
    quelconque, Z pour une hauteur totale), cote (ext ou int pour un trou), cote voulue, tes
@@ -198,10 +198,11 @@ enregistre au meme format (Conserver le format actuel).
    trop compliquee pour le pied a coulisse (forme organique, tout en angles) n'a pas de plan :
    pas grave, elle est quand meme corrigee, et tu mesureras une autre piece une autre fois.
    Pas besoin de mesurer chaque impression : une piece bien mesuree de temps en temps suffit.
+   Laisse au moins 3 mm entre les pieces : plus proches, la simulation les prend pour une seule.
 
 4. Ce que le plugin apprend (onglet Mesures d'Orca, et rapport dans la fenetre du plugin)
    - l'ampleur du retrait de chaque filament (chaque profil de filament d'Orca apprend a
-     part, en partant de ce que sa famille a deja appris : donne un profil a part a ton
+     part, en partant de ce que sa matiere a deja appris, ou de la simulation brute : donne un profil a part a ton
      PLA bois ou a ton PLA soie pour qu'ils ne se melangent pas avec ton PLA normal) ;
    - le maintien du plateau (le bas, colle, se retracte moins) ;
    - le retrait en hauteur ;
@@ -243,14 +244,14 @@ format (Keep current format).
      file: isoforma_piece_test.stl. To load it: "Load the test part into Orca" button in the
      IsoForma Measurements tab, or in Orca: File > Import > Import 3MF/STL/STEP...
      (Ctrl+I), then go to this folder. Keep its name: that is how the plugin recognises it.
-   - A 86 mm square thin-walled box (3 mm wall, 25 mm high) around a stepped column: 70 mm
-     round, 45 mm square, 30 and 15 mm rounds, 71 mm high, 8 mm hole in the centre. The box
+   - A 86 mm square thin-walled box (3 mm wall, 10 mm high) around a stepped column: 70 mm
+     round, 45 mm square, 30 and 15 mm rounds, 44 mm high, 8 mm hole in the centre. The box
      teaches thin walls (boxes, tubes), the column solid parts and rounds.
    - Usual settings for the material, plugin on. Export, print, remove it when the bed is
      cold and WAIT AT LEAST 1 HOUR at room temperature before measuring: a part that is still
      warm looks bigger and misleads the simulation.
-   - It is measured with its measuring plan (12 dimensions), at the top of the Measurements
-     tab, "Test part" section: the drawing shows where to put the caliper for each one.
+   - It is measured with its measuring plan (12 dimensions), in the "Measure" section of
+     the tab: the drawing shows where to put the caliper for each one.
    - This single part is enough for a successful first try on your own parts. After that,
      KEEP measuring one of your parts from time to time: the simulation gets more and more
      accurate, and the "Checked error" figure in the Measurements tab should go down over time
@@ -281,18 +282,18 @@ format (Keep current format).
      What can mislead it is an error always in the same direction: always squeezing too
      hard, measuring a part that is still warm, a caliper not set back to zero. And after a
      big change on the printer (bed, nozzle, another machine), the old readings describe a
-     printer that no longer exists: "Start from scratch" button at the very bottom of the
-     Measurements tab (the old file is kept alongside, under a dated name).
+     printer that no longer exists: "Start from scratch" button in the "Settings"
+     section of the tab (the old file is kept alongside, under a dated name).
    - A cancelled print still waits for its readings in the list: "Remove from the list"
-     button, next to the list of prints.
+     button, in the "My prints" section of the tab.
 
 3. Your own parts
-   The easiest way: the "Your own parts" section of the Measurements tab of Orca. At each
+   The easiest way: the "Measure" section of the Measurements tab of Orca. At each
    export, the plugin draws there a measuring plan of each part (front view and sections,
    like a CAD drawing) with up to 8 dimensions (12 for the test part) chosen to teach it the most: place,
-   direction, outside or inside jaws, and why. Type your readings under the drawing. A
+   direction, outside or inside jaws, and why. Type your readings next to the drawing. A
    dimension of the plan that you cannot measure: leave it empty. For another dimension:
-   "Another dimension, measured wherever you like", under the plan. In mesures.csv, add
+   "Add a free dimension", in "My prints". In mesures.csv, add
    one line per dimension: date, matiere (material), filament (profile name in Orca,
    optional), name of the part in Orca, height of the reading (mm), sens (X, Y, D for any
    diameter, Z for a total height), cote (ext, or int for a hole), intended dimension, your
@@ -303,10 +304,11 @@ format (Keep current format).
    complicated for a caliper (organic shape, all angles) has no plan: no problem, it is still
    corrected, and you will measure another part another time.
    No need to measure every print: one part measured well from time to time is enough.
+   Leave at least 3 mm between parts: any closer, the simulation takes them for a single one.
 
 4. What the plugin learns (Measurements tab of Orca, and report in the plugin window)
    - the shrinkage strength of each filament (each Orca filament profile learns
-     separately, starting from what its family has already learned: give your wood PLA or
+     separately, starting from what its material has already learned, or from the raw simulation: give your wood PLA or
      your silk PLA a profile of its own so that they do not get mixed with your normal PLA);
    - the hold of the bed (the bottom, stuck, shrinks less);
    - the height shrinkage;

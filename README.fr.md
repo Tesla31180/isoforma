@@ -6,7 +6,7 @@
 
 Le plastique rétrécit en refroidissant. IsoForma calcule, pour chaque point de ta pièce, de combien il va bouger, et l'imprime d'avance à l'opposé. Une fois froide, la pièce a la forme et les dimensions de ton modèle 3D. C'est automatique : tu exportes ton G-code comme d'habitude.
 
-Version 0.17.8 · Licence GNU GPL v3 · Auteurs : Tesla31 (pour l'idée) et notre ami Claude pour le code
+Version 0.18.0 · Licence GNU GPL v3 · Auteurs : Tesla31 (pour l'idée) et notre ami Claude pour le code
 
 ## Ce qu'il fait
 
@@ -31,12 +31,16 @@ Il marche avec toute pièce et toute matière (PLA, PETG, ABS, ASA, PC, nylon, P
 
 IsoForma marche sans aucune mesure, à partir de la physique et des valeurs publiées des matières. **Ce sont tes mesures qui le rendent précis** : elles lui apprennent ton filament et ton imprimante.
 
-1. Imprime la **pièce test** `isoforma_piece_test.stl`, créée par le plugin lui-même : une par filament.
+1. Imprime la **pièce test** `isoforma_piece_test.stl`, créée par le plugin lui-même : une par filament, environ 48 g et 1 h 20 d'impression.
 2. **Attends au moins 1 heure** qu'elle refroidisse, puis **prends ton temps** pour la mesurer au pied à coulisse. L'onglet **IsoForma Mesures**, en haut de la fenêtre d'Orca, montre sur un dessin où mesurer (12 cotes).
 3. Clique sur **Enregistrer et apprendre**. Le plugin ajuste son calcul tout de suite.
 4. Ensuite, **de temps en temps**, mesure une de tes pièces : le plugin dessine un plan de mesure pour chaque pièce mesurable au pied à coulisse. L'« Erreur vérifiée » affichée dans l'onglet baisse avec le temps.
 
 Un pied à coulisse classique de 150 mm suffit : les plans ne demandent que ce que ses mâchoires atteignent.
+
+L'onglet a cinq parties : **Mesurer** (le tableau et le dessin côte à côte), **Mes impressions**, **Précision**, **Guide** et **Réglages**.
+
+Un nouveau filament part de ce que sa matière a déjà appris : « PLA bois » part de ton PLA mesuré. Une matière jamais mesurée part de la simulation brute. Les versions chargées de fibres (CF, GF) comptent à part.
 
 ## Installation
 
@@ -45,7 +49,7 @@ Un pied à coulisse classique de 150 mm suffit : les plans ne demandent que ce q
 1. Télécharge [`orca_thermal.py`](orca_thermal.py) (le seul fichier utile).
 2. Ferme Orca. Dans le dossier de données d'Orca, ouvre `orca_plugins/` et crée-y un dossier `orca_thermal` (sous Linux, en général `~/.config/OrcaSlicer/orca_plugins/orca_thermal/`).
 3. Mets-y `orca_thermal.py`, seul. Pour mettre à jour, remplace simplement ce fichier.
-4. Lance Orca et active le plugin dans la fenêtre Plugins. Au premier lancement, Orca installe NumPy tout seul (il faut Internet une fois).
+4. Lance Orca et active le plugin dans la fenêtre Plugins. Au premier lancement, Orca installe NumPy tout seul (il faut Internet une fois). S'il demande si le plugin peut « créer un thread » (*requesting permission to create a thread*), réponds oui : le plugin apprend ainsi sans bloquer Orca.
 
 Tu peux aussi passer par **Plugins > Install plugin** dans Orca et choisir `orca_thermal.py`.
 
@@ -83,9 +87,10 @@ Le plugin range tout ce dont il a besoin dans un dossier de données à lui, à 
 
 ## Bon à savoir
 
+- Laisse au moins 3 mm entre les pièces sur le plateau : plus proches, la simulation les prend pour une seule. Le plugin te prévient quand cela arrive.
 - Mis au point et vérifié sur une imprimante (Klipper) et un PLA, avec une erreur sous environ 10 % du retrait une fois mesuré. Les autres matières partent de la physique et des valeurs publiées, puis s'améliorent avec tes mesures.
 - Le bouton « Charger la pièce test dans Orca » est vérifié sous Linux ; Windows et macOS restent à confirmer. S'il échoue, le plugin ouvre le dossier de la pièce à la place.
-- Textes en français ou en anglais, selon la langue d'Orca (ou le choix Langue de l'onglet).
+- Textes en français ou en anglais, selon la langue d'Orca (ou celle choisie dans les Réglages de l'onglet).
 
 ## Auteurs et licence
 

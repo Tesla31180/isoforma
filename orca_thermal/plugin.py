@@ -287,7 +287,7 @@ footer{font-size:10.5px;color:var(--muted);padding:14px 2px 20px}
     <div class="field"><label for="enceinte">Imprimante</label><select id="enceinte"><option value="auto">D'apr&egrave;s Orca</option><option value="ouverte">Ouverte</option><option value="fermee">Ferm&eacute;e (caisson)</option></select>
       <p class="help">&laquo; D'apr&egrave;s Orca &raquo; : ferm&eacute;e si une temp&eacute;rature de caisson est r&eacute;gl&eacute;e dans le profil.</p></div>
     <div class="field" id="row-caisson"><label for="temp_caisson">Temp&eacute;rature dans le caisson</label><div class="num"><input id="temp_caisson" type="number" min="0" max="120" step="1"><span>&deg;C</span></div></div>
-    <p class="help" style="margin-top:10px">Langue des textes du plugin : celle d'Orca. Pour en choisir une autre (fran&ccedil;ais ou anglais), utilise le choix &laquo; Langue &raquo; en haut de l'onglet &laquo; IsoForma Mesures &raquo;.</p>
+    <p class="help" style="margin-top:10px">Langue des textes du plugin : celle d'Orca. Pour en choisir une autre (fran&ccedil;ais ou anglais), va dans la partie R&eacute;glages de l'onglet &laquo; IsoForma Mesures &raquo;.</p>
   </section>
   <section class="panel">
     <div class="panel-head"><h3>Mati&egrave;re</h3><p>Lue dans le profil de filament. &Agrave; changer seulement si Orca ne la conna&icirc;t pas bien.</p></div>

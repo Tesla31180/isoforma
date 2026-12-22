@@ -105,6 +105,7 @@ class Analysis:
         self.objects = {}            # nom -> centre (x, y)
         self.object_of_line = None   # liste : nom d'objet de chaque ligne, ou None
         self.type_of_line = None     # liste : ;TYPE: en cours a chaque ligne
+        self.layer_of_line = None    # liste : couche de chaque ligne (-1 : hors des couches)
         self.layers = []             # LayerInfo
         self.time_scale = 1.0        # recalage sur l'estimation d'Orca
         self.orca_total = None
@@ -247,6 +248,7 @@ def analyse(doc, accel=3000.0):
         res.t_print_end = t_total
     res.object_of_line = obj_of
     res.type_of_line = type_of
+    res.layer_of_line = layer_of
 
     # centres manquants : centre du rectangle englobant de l'objet sur toutes les couches
     for name, c in list(res.objects.items()) + ([(SINGLE, None)] if not res.labelled else []):

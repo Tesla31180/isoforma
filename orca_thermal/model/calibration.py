@@ -55,9 +55,8 @@ Le reste de l'apprentissage (ampleur, maintien du plateau, bords, ronds, retrait
 Apprentissage partage : chaque reglage de matiere est la somme de trois niveaux,
     k = k_commun + ecart de la famille (PLA, PETG...) + ecart du filament (nom du profil Orca),
 chacun avec son a priori. Un filament jamais mesure part donc de ce que sa famille a appris (un PLA
-bois part du PLA normal), une famille jamais mesuree de ce que les autres ont appris sur cette
-imprimante (ventilation, plateau, biais du modele). Sans aucune mesure, l'a priori total reste celui
-d'avant (ampleur 1 +/- 0,3).
+bois part du PLA normal). Une famille jamais mesuree part de la simulation brute (ampleur 1 +/- 0,3) :
+seuls les defauts de l'imprimante, communs a toutes les matieres, lui servent (_estimate).
 
 Tout est lineaire : on resout par moindres carres ponderes avec un a priori gaussien sur chaque
 reglage (estimation bayesienne, dite MAP). L'a priori garde les reglages pres de la physique tant
@@ -492,7 +491,7 @@ class MaterialFit:
         self.family = fam or name
         self.k, self.c, self.kz = MAT_PRIORS["k"][0], MAT_PRIORS["c"][0], MAT_PRIORS["kz"][0]
         self.sk, self.sc, self.skz = total_sd("k"), total_sd("c"), total_sd("kz")
-        self.base = "physique"    # point de depart d'un filament non mesure : physique, famille, commun
+        self.base = "physique"    # point de depart : filament (mesure), famille, physique
         self.n_xy = self.n_z = 0
         self.prints = set()
         self.fit_pct = None       # ecart restant sur les mesures utilisees, % du retrait
@@ -518,8 +517,12 @@ class MaterialFit:
 
 
 def _estimate(lay, theta, cov, name, fam):
-    """MaterialFit du filament (mesure ou non) a partir des reglages appris."""
+    """MaterialFit du filament (mesure ou non) a partir des reglages appris. Matiere jamais mesuree :
+    simulation brute (demande de l'utilisateur, 0.18) ; les defauts de l'imprimante servent quand meme."""
     mf = MaterialFit(name, fam)
+    f = lay.fam_of.get(name, fam)
+    if f not in lay.fams:
+        return mf
     vals = []
     for q in range(len(QTY)):
         ii = lay.idx(name, q, fam)
@@ -527,9 +530,8 @@ def _estimate(lay, theta, cov, name, fam):
         var = sum(cov[i][j] for i in ii for j in ii) + lay.missing_var(name, q, fam)
         vals.append((mean, math.sqrt(max(0.0, var))))
     (mf.k, mf.sk), (mf.c, mf.sc), (mf.kz, mf.skz) = vals
-    f = lay.fam_of.get(name, fam)
-    mf.family = f or name
-    mf.base = "filament" if name in lay.fam_of else ("famille" if f in lay.fams else "commun")
+    mf.family = f
+    mf.base = "filament" if name in lay.fam_of else "famille"
     return mf
 
 
@@ -609,9 +611,8 @@ class Calibration:
                        " ecart restant d'une mesure a l'autre %.3f mm.") % (self.n_used, self.sigma_read, self.sigma_extra))
         if not mf.measured:
             if self.n_used:
-                where = {"famille": T("des autres filaments %s mesures") % mf.family,
-                         "commun": T("des autres matieres mesurees sur cette imprimante")}.get(mf.base)
-                if where:
+                if mf.base == "famille":
+                    where = T("des autres filaments %s mesures") % mf.family
                     out.append(T("  %s : pas encore mesure ; depart tire %s : ampleur %.2f +/- %.2f, maintien du"
                                " plateau %.2f, retrait en hauteur %.2f.") % (label, where, mf.k, mf.sk, mf.b, mf.kz))
                 else:
@@ -764,7 +765,8 @@ def _current(inp, key):
 
 # ------------------------------------------------------------------ observations
 def _family_of(text):
-    return family(text)[0] if (text or "").strip() else ""
+    fam, known = family(text)
+    return fam if known else (text or "").strip().upper()
 
 
 def _observations(measures, journal, t_room=22.0, all_z=None):
@@ -778,7 +780,9 @@ def _observations(measures, journal, t_room=22.0, all_z=None):
         if m.get("id_export") and entry is None:
             d["note"] = T("export %s introuvable dans le journal du plugin : mesure ignorée") % m["id_export"]
             continue
-        fam = (entry or {}).get("matiere") or _family_of(m.get("matiere") or m.get("filament"))
+        fam = (entry or {}).get("matiere") or _family_of(m.get("matiere"))
+        if not fam and (m.get("filament") or "").strip():
+            fam = family(m["filament"])[0]
         if not fam:
             d["note"] = T("matière inconnue (export introuvable dans le journal) : mesure ignorée")
             continue

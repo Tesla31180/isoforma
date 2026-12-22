@@ -74,6 +74,10 @@ EN = {
     " du calcul), mais pas calcules comme la piece":
         "  supports: %.1f cm3, counted for their heat and their contact (they hold the part at %d point(s) of the"
         " calculation), but not computed like the part itself",
+    "Attention : pièces trop proches, écarte-les d'au moins %d mm.":
+        "Warning: parts too close together, move them at least %d mm apart.",
+    "Attention : des pièces sont trop proches sur le plateau (%s). La simulation les calcule comme une seule pièce et se trompe sur leur retrait : écarte-les d'au moins %d mm, puis réexporte.":
+        "Warning: some parts are too close together on the bed (%s). The simulation treats them as a single part and gets their shrinkage wrong: move them at least %d mm apart, then export again.",
     "  retrait en hauteur predit : %.2f %% (ce qui reste a se retracter a la fin de l'impression)":
         "  predicted height shrinkage: %.2f %% (what is left to shrink when the print ends)",
     "Couches pleines (le remplissage plein pousse les parois vers le dehors) :":
@@ -104,15 +108,11 @@ EN = {
     "  soulevement prevu du dessous : %.2f mm (warping, non compensable en XY : adherence, plateau, caisson)":
         "  predicted lift of the underside: %.2f mm (warping, cannot be compensated in XY: adhesion, bed, enclosure)",
     "  %d points de deplacement hors de la piece laisses tels quels": "  %d travel points outside the part left as they are",
-    "Plan de mesure (onglet Mesures, partie « Tes propres pièces ») : %s (%.1f s)":
-        "Measuring plan (Measurements tab, section \"Your own parts\"): %s (%.1f s)",
+    "Plan de mesure (onglet Mesures, partie « Mesurer ») : %s (%.1f s)":
+        "Measuring plan (Measurements tab, section \"Measure\"): %s (%.1f s)",
     "Pas de plan de mesure pour %s : aucun endroit mesurable au pied à coulisse. La pièce est quand même corrigée. Pas grave : tu mesureras une autre pièce une autre fois.":
         "No measuring plan for %s: no place can be measured with a caliper. The part is still corrected. No problem: you will measure another part another time.",
     " (%d copies identiques, un seul plan)": " (%d identical copies, one plan only)",
-    "Plan de mesure (onglet Mesures, partie « Pièce test ») : %s (%.1f s)":
-        "Measuring plan (Measurements tab, section \"Test part\"): %s (%.1f s)",
-    "Plan de mesure (onglet Mesures, parties « Pièce test » et « Tes propres pièces ») : %s (%.1f s)":
-        "Measuring plan (Measurements tab, sections \"Test part\" and \"Your own parts\"): %s (%.1f s)",
     "  debord appris de la mesure a plat sur la table : %.3f mm par cote au plateau ; %d couche(s) rentree(s) selon une courbe douce, de %.3f mm (2e couche) a rien vers %.1f mm de haut":
         "  overhang learned from the reading taken flat on the table: %.3f mm per side at the bed; %d layer(s) pulled in along a smooth curve, from %.3f mm (2nd layer) down to nothing around %.1f mm high",
     "  debord appris de la mesure du haut : %.3f mm par cote au ras du dessus ; %d couche(s) rentree(s) selon une courbe douce, jusqu'a %.3f mm":
@@ -268,7 +268,6 @@ EN.update({
     "Imprimante : les ronds ne sortent pas plus petits que les faces droites (d'après %d mesure(s) de paroi courbe) : rien à corriger.":
         "Printer: rounds do not come out smaller than straight faces (from %d curved-wall reading(s)): nothing to correct.",
     "hauteur %s mm hors de la pièce exportée : mesure ignorée": "height %s mm is outside the exported part: reading ignored",
-    "des autres matieres mesurees sur cette imprimante": "from the other materials measured on this printer",
     "  %s : pas encore mesure ; depart tire %s : ampleur %.2f +/- %.2f, maintien du plateau %.2f, retrait en hauteur %.2f.":
         "  %s: not measured yet; starting point taken %s: strength %.2f +/- %.2f, bed hold %.2f, height shrinkage %.2f.",
     "  %s : pas encore mesure, valeurs physiques (les defauts de l'imprimante appris servent quand meme).":
@@ -371,7 +370,7 @@ EN.update({
     "Plan de mesure introuvable pour cette pièce. Rafraîchis la page.": "Measuring plan not found for this part. Refresh the page.",
     "Ligne à supprimer illisible.": "The line to delete could not be read.",
     "Apprentissage refait sur %d mesure(s).": "Learning redone on %d reading(s).",
-    " %d mise(s) de côté : la raison est affichée à côté.": " %d set aside: the reason is shown next to it.",
+    " %d mise(s) de côté : la raison est dans « Précision ».": " %d set aside: the reason is in “Precision”.",
     "Enregistré : %d cote(s) sur %d.": "Saved: %d of %d dimension(s).",
     "Mesure ajoutée.": "Reading added.",
     "Action inconnue : %s": "Unknown action: %s",

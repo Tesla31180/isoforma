@@ -77,7 +77,7 @@ def journal_entry(inp, plans, params, applied, objects, now=None):
         prof.append([round(lp.z or 0.0, 3), round(f, 7), round(e_app, 7), 0.0])
     return {
         "date": now if now is not None else time.time(),
-        "matiere": inp.matiere,
+        "matiere": getattr(inp, "famille", inp.matiere),
         "reference": getattr(inp, "reference", ""),
         "objets": sorted(objects),
         "k_r": params.get("k_r", 1.0),

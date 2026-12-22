@@ -15,7 +15,7 @@ from .core.summary import compare, failing, summarize
 from .model.analysis import analyse
 from .model.inputs import gather
 from .model.materials import MATERIALS
-from .model import calibration, measure_plan, measures_file as mfile, single_piece, test_piece
+from .model import calibration, measure_plan, measures_file as mfile, test_piece
 from .model.learning import journal_entry, load_journal, new_id, parse_list, save_journal
 from .model.shrinkage import DEFAULTS, predict
 from .model.solid_layers import SolidSettings
@@ -154,10 +154,10 @@ def process(doc, cfg=None, journal_path=None, now=None, measures_path=None):
     cal = calibration.fit(measures, journal, t_room=inp.t_room)
     res.calibration = cal
     fil = getattr(inp, "reference", "") or inp.matiere
-    mf = cal.material(fil, inp.matiere)
+    mf = cal.material(fil, inp.famille)
     k, c, kz = mf.applied()
     rep.append("")
-    rep += cal.report(fil, inp, inp.matiere)
+    rep += cal.report(fil, inp, inp.famille)
     forced = _num(cfg.get("coef_force"))
     if forced:
         b = c / k if k else 0.0
@@ -220,6 +220,7 @@ def process(doc, cfg=None, journal_path=None, now=None, measures_path=None):
                 rep.append(T("Simulation impossible (%s) : calcul rapide utilise.") % "; ".join(sim.notes or ["?"]))
                 sim = None
 
+    close = []                             # pieces trop proches pour etre calculees a part (version 0.18)
     entry_id = new_id(journal, now)
     msgs = []
     text = doc.text
@@ -234,6 +235,7 @@ def process(doc, cfg=None, journal_path=None, now=None, measures_path=None):
         res.scan = dst.scan
         e_pz = kz * sim.f_z - getattr(inp, "eps_orca_z", 0.0)
         _sim_report(rep, sim, dst, profile, ana, k, c, kz)
+        close = _close_report(rep, ana, dst.scan, sim.thermal.grid)
         _solid_report(rep, profile, eta, eta2, foot, solid, cal, top)
         if foot2 or top2:
             rep.append(T("Zones juste au-dessus du bas et juste sous le dessus (apprises de tes mesures a 1-2 mm du"
@@ -280,6 +282,8 @@ def process(doc, cfg=None, journal_path=None, now=None, measures_path=None):
             ok = applied and bool(written["xy"])
             entry.update(c=0.0, kz=kz, s_x=s_x if ok else 0.0, s_y=s_y if ok else 0.0)
         entry["id"] = entry_id
+        if close:
+            entry["proches"] = close
         if sim is not None and res.scan is not None:
             _plan(res, rep, doc, ana, sim, k, c, inp, (eta, eta2, foot, top, curve, foot2, top2, r_min or 0.0), written if applied else None, cal, fil, entry)
         if journal_path:
@@ -290,7 +294,7 @@ def process(doc, cfg=None, journal_path=None, now=None, measures_path=None):
         tests = [o for o in sorted(ana.objects) if test_piece.KEY in o.lower()]
         if tests and measures_path:
             rows = test_piece.template_rows(entry_id, time.strftime("%Y-%m-%d %H:%M", time.localtime(now or time.time())),
-                                            inp.matiere, tests[0], getattr(inp, "reference", ""))
+                                            inp.famille, tests[0], getattr(inp, "reference", ""))
             n = mfile.replace_template_rows(measures_path, test_piece.KEY, rows)
             if n:
                 rep.append(T("Piece test reconnue : %d lignes a remplir ajoutees dans mesures.csv (export %s).") % (n, entry_id))
@@ -360,6 +364,8 @@ def process(doc, cfg=None, journal_path=None, now=None, measures_path=None):
     res.text = text
     res.changed = True
     res.message = T("IsoForma : ") + ", ".join(msgs) + T(" (%s, ampleur %.2f).") % (inp.matiere, k)
+    if close:
+        res.message += " " + T("Attention : pièces trop proches, écarte-les d'au moins %d mm.") % close[0]
     rep.append("")
     rep.append(res.message)
     finish(True)
@@ -498,6 +504,24 @@ def _sim_report(rep, sim, dst, profile, ana, k, c=0.0, kz=1.0):
         rep.append(T("  note : ") + n)
 
 
+def _close_report(rep, ana, scan, grid):
+    """Avertit quand la grille colle deux pieces. Renvoie [ecart conseille en mm, noms] ou []."""
+    from .model.neighbours import advised_gap, close_parts
+    try:
+        pairs = close_parts(ana, scan[0], scan[1], grid)
+    except Exception:           # un avertissement ne doit jamais empecher l'export
+        return []
+    if not pairs:
+        return []
+    gap = advised_gap(grid.dx)
+    names = sorted({measure_plan.model_name(n) for p in pairs for n in p})
+    rep.append("")
+    rep.append(T("Attention : des pièces sont trop proches sur le plateau (%s). La simulation les calcule comme"
+                 " une seule pièce et se trompe sur leur retrait : écarte-les d'au moins %d mm, puis réexporte.")
+               % (", ".join(names), gap))
+    return [gap, names]
+
+
 def _plan(res, rep, doc, ana, sim, k, c, inp, eta, written, cal, fil, entry):
     """Plan de mesure des pieces de l'export (sauf la piece test) : cotes dans le journal, dessins a part."""
     t0 = time.time()
@@ -505,7 +529,7 @@ def _plan(res, rep, doc, ana, sim, k, c, inp, eta, written, cal, fil, entry):
     try:
         items, drawings = measure_plan.compute(
             doc, ana, res.scan, sim, k, c, inp.eps_orca, eta, set(written["xy"]) if written else set(),
-            res.walls or {}, cal, fil, inp.matiere, inp, entry.get("e_app_z", 0.0), skipped=skipped)
+            res.walls or {}, cal, fil, inp.famille, inp, entry.get("e_app_z", 0.0), skipped=skipped)
     except Exception as e:          # le plan ne doit jamais empecher l'export
         rep.append(T("Plan de mesure impossible (%s).") % e)
         return
@@ -518,12 +542,7 @@ def _plan(res, rep, doc, ana, sim, k, c, inp, eta, written, cal, fil, entry):
     if items:
         entry["plan"] = items
         rep.append("")
-        # partie de l'onglet ou se trouve le plan (0.17.4) : la piece test a la sienne, tout en haut
-        n_test = sum(1 for n in items if single_piece.is_piece(n))
-        where = (T("Plan de mesure (onglet Mesures, partie « Tes propres pièces ») : %s (%.1f s)") if not n_test else
-                 T("Plan de mesure (onglet Mesures, partie « Pièce test ») : %s (%.1f s)") if n_test == len(items) else
-                 T("Plan de mesure (onglet Mesures, parties « Pièce test » et « Tes propres pièces ») : %s (%.1f s)"))
-        rep.append(where % (
+        rep.append(T("Plan de mesure (onglet Mesures, partie « Mesurer ») : %s (%.1f s)") % (
             ", ".join(((T("%s : %d cotes") if len(v) > 1 else T("%s : %d cote")) % (re.sub(r"(_id_\d+)?(_copy_\d+)?$", "", n) or n, len(v)))
                       + ((T(" (%d copies identiques, un seul plan)") % drawings[n]["copies"])
                          if (drawings.get(n) or {}).get("copies", 1) > 1 else "")
@@ -601,7 +620,7 @@ def _sim_journal(inp, profile, k, c, kz, written, objects, now, f_z):
                      round(sig, 3), round(bu, 4), round(bapp if w else 0.0, 4), round(bu2, 4),
                      round(gapp if w else 0.0, 4), round(gt, 4), round(tapp if w else 0.0, 4)])
     e_app_z = (written["z"] + eoz) if (written and written["z"]) else eoz
-    entry = {"date": now if now is not None else time.time(), "matiere": inp.matiere,
+    entry = {"date": now if now is not None else time.time(), "matiere": inp.famille,
              "reference": getattr(inp, "reference", ""), "objets": sorted(objects), "k_r": k, "c": c, "kz": kz,
              "applique": bool(written and (written["xy"] or written["z"] or written.get("leve"))),
              "methode": "simulation",

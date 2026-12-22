@@ -27,7 +27,7 @@
   .step { background: var(--soft); border-radius: 3mm; padding: 2.5mm 3mm; }
   .step .n { display: inline-block; width: 6mm; height: 6mm; border-radius: 50%; background: var(--dark); color: #fff; text-align: center; line-height: 6mm; font-weight: 700; font-size: 9pt; margin-right: 1.5mm; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
-  .two.wide { grid-template-columns: 2.8fr 1fr; }
+  .two.wide { grid-template-columns: 3.3fr 1fr; }
   table { border-collapse: collapse; width: 100%; font-size: 8.7pt; margin: 1mm 0 2mm; }
   th, td { border-bottom: 1px solid var(--line); padding: 0.8mm 1.5mm; text-align: left; vertical-align: top; }
   th { background: #eef1f5; }
@@ -141,7 +141,7 @@
 </ol>
 
 <h2>Utiliser</h2>
-<p><b>Rien à remplir pour commencer.</b> Tranche et exporte ton G-code comme d'habitude : le plugin travaille à l'export et écrit un rapport. <b>Français ou anglais</b> : la langue d'Orca, ou le menu « Langue » de l'onglet Mesures.</p>
+<p><b>Rien à remplir pour commencer.</b> Tranche et exporte ton G-code comme d'habitude : le plugin travaille à l'export et écrit un rapport. <b>Français ou anglais</b> : la langue d'Orca, ou celle choisie dans les Réglages de l'onglet. <b>Plusieurs pièces</b> : laisse au moins 3 mm entre elles.</p>
 <div class="time">
   <b>⏱ L'export du G-code prend plus de temps : c'est normal.</b> Le tranchage (Slice) est aussi rapide qu'avant ; c'est quand tu exportes ou envoies le G-code que le plugin simule toute l'impression. Pendant ce temps, Orca attend : ne l'interromps pas, il n'est pas bloqué. Temps mesurés avec la simulation complète :
   <table>
@@ -170,20 +170,20 @@
   <div>
     <p>Sans mesure, le plugin utilise la physique et des valeurs de matières publiées. Pour qu'il connaisse <b>ton</b> filament et <b>ton</b> imprimante :</p>
     <ol>
-      <li>Imprime la <b>pièce test</b> <code>isoforma_piece_test.stl</code>, créée par le plugin (bouton « Charger la pièce test dans Orca » de l'onglet, ou Ctrl+I). Une seule par filament.</li>
+      <li>Imprime la <b>pièce test</b> <code>isoforma_piece_test.stl</code>, créée par le plugin (bouton « Charger la pièce test dans Orca »). Une seule par filament, environ 48 g et 1 h 20.</li>
       <li><b>Attends au moins 1 heure</b> qu'elle refroidisse, puis <b>prends ton temps</b> pour la mesurer au pied à coulisse : l'onglet <b>IsoForma Mesures</b>, en haut de la fenêtre d'Orca, montre sur un dessin où mesurer (12 cotes).</li>
       <li>Clique sur <b>Enregistrer et apprendre</b>. Le plugin ajuste son calcul tout de suite, et te dit s'il voit un réglage à changer (première couche, compensation en double…).</li>
       <li>Ensuite, <b>continue de temps en temps</b> : mesure une de tes pièces avec son <b>plan de mesure</b>. La simulation devient de plus en plus juste, et l'<b>« Erreur vérifiée »</b> de l'onglet baisse avec le temps.</li>
     </ol>
-    <p>Cette seule pièce suffit pour un premier essai réussi sur tes pièces. Mesurer plus ne dérègle rien. Impression annulée : « Retirer de la liste » ; imprimante changée : « Repartir de zéro ».</p>
+    <p>Cette seule pièce suffit pour un premier essai réussi sur tes pièces. Un autre PLA (« PLA bois ») part de ce que ton PLA a appris ; une matière jamais mesurée, de la simulation brute. Impression annulée : « Retirer de la liste » ; imprimante changée : « Repartir de zéro ».</p>
   </div>
   <div>
-    <img class="shot" src="piece_test_unique.png" alt="La pièce test : boîte à paroi fine autour d'une colonne à étages">
-    <p class="small" style="text-align:center;margin-top:1mm">La pièce test : une boîte à paroi fine (86 mm) autour d'une colonne à étages, ronds de 70, 30 et 15 mm et carré de 45. Elle apprend les parois fines, les pièces pleines, les ronds et les bords.</p>
+    <img class="shot" style="aspect-ratio:1.27;object-fit:cover;object-position:0 0" src="piece_test_unique.png" alt="La pièce test : boîte à paroi fine autour d'une colonne à étages">
+    <p class="small" style="text-align:center;margin-top:1mm">La pièce test : une boîte à paroi fine (86 mm) autour d'une colonne à étages, ronds de 70, 30 et 15 mm et carré de 45.</p>
   </div>
 </div>
 
-<p class="small">Guide détaillé : volet <b>Guide des mesures</b> du même onglet. Version 0.17.8, mise au point sur une imprimante et un PLA (cotes de 40 à 120 mm à environ 0,02 mm près) ; nylon, PP et matières chargées pas encore vérifiés sur pièce réelle.</p>
+<p class="small">Guide détaillé : partie <b>Guide</b> du même onglet. Version 0.18.0, mise au point sur une imprimante et un PLA (cotes de 40 à 120 mm à environ 0,02 mm près) ; nylon, PP et matières chargées pas encore vérifiés sur pièce réelle.</p>
 
 </div>
 </body>

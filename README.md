@@ -6,7 +6,7 @@
 
 Plastic shrinks as it cools. IsoForma works out, for every point of your part, how far it will move, and prints it the opposite way in advance. Once cold, the part has the shape and the dimensions of your 3D model. It is automatic: you export your G-code as usual.
 
-Version 0.17.8 · License GNU GPL v3 · Authors: Tesla31 (for the idea) and our friend Claude for the code
+Version 0.18.0 · License GNU GPL v3 · Authors: Tesla31 (for the idea) and our friend Claude for the code
 
 ## What it does
 
@@ -31,12 +31,16 @@ It works with any part and any material (PLA, PETG, ABS, ASA, PC, nylon, PP, fib
 
 IsoForma works without any measurement, from physics and published material values. **Your measurements make it accurate**: they teach it your filament and your printer.
 
-1. Print the **test part** `isoforma_piece_test.stl`, created by the plugin itself: one per filament.
+1. Print the **test part** `isoforma_piece_test.stl`, created by the plugin itself: one per filament, about 48 g and 1 h 20 min of printing.
 2. **Wait at least 1 hour** for it to cool down, then **take your time** to measure it with a caliper. The **IsoForma Measurements** tab, at the top of Orca's window, shows on a drawing where to measure (12 dimensions).
 3. Click **Save and learn**. The plugin adjusts its calculation right away.
 4. Then, **from time to time**, measure one of your own parts: the plugin draws a measuring plan for each part it can measure with a caliper. The "Checked error" shown in the tab goes down over time.
 
 A standard 150 mm caliper is enough: the plans only ask for what its jaws can reach.
+
+The tab has five sections: **Measure** (table and drawing side by side), **My prints**, **Precision**, **Guide** and **Settings**.
+
+A new filament starts from what its material has already learned: "wood PLA" starts from your measured PLA. A material never measured starts from the raw simulation. Fibre-filled versions (CF, GF) count as separate materials.
 
 ## Installing
 
@@ -45,7 +49,7 @@ A standard 150 mm caliper is enough: the plans only ask for what its jaws can re
 1. Download [`orca_thermal.py`](orca_thermal.py) (the only file you need).
 2. Close Orca. In Orca's data folder, open `orca_plugins/` and create an `orca_thermal` folder in it (on Linux, usually `~/.config/OrcaSlicer/orca_plugins/orca_thermal/`).
 3. Put `orca_thermal.py` in it, alone. To update, simply replace this file.
-4. Start Orca and turn the plugin on in the Plugins window. On first launch, Orca installs NumPy by itself (Internet needed once).
+4. Start Orca and turn the plugin on in the Plugins window. On first launch, Orca installs NumPy by itself (Internet needed once). If it asks whether the plugin may "create a thread", answer yes: this lets the plugin learn without freezing Orca.
 
 You can also use **Plugins > Install plugin** in Orca and pick `orca_thermal.py`.
 
@@ -83,9 +87,10 @@ The plugin stores everything it needs in a data folder of its own, apart from th
 
 ## Good to know
 
+- Leave at least 3 mm between parts on the bed: any closer, the simulation takes them for a single one. The plugin warns you when this happens.
 - Developed and checked on one printer (Klipper) and one PLA, with an error under about 10 % of the shrinkage once measured. Other materials start from physics and published values, then improve with your measurements.
 - The "Load the test part into Orca" button is checked on Linux; Windows and macOS still need a real-world check. If it fails, the plugin opens the folder of the part instead.
-- Texts in English or French, following Orca's language (or the Language menu of the tab).
+- Texts in English or French, following Orca's language (or the one chosen in the Settings of the tab).
 
 ## Authors and license
 

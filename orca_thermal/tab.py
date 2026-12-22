@@ -24,6 +24,7 @@ Messages JSON entre la page (tab_page.py) et le plugin :
     repartir_de_zero  mesures.csv mis de cote sous un nom date (mesures_avant_...csv), un fichier vide le
                       remplace : l'apprentissage repart de la physique seule (gros changement d'imprimante)
     apprendre         etat avec l'apprentissage d'un autre filament : vue
+    reprendre         le calcul demande est pret : suite (recue dans « calcul »), a renvoyer telle quelle
     vue               (avec toutes les actions) filament dont la page montre l'apprentissage
     force             (avec les trois actions qui ecrivent) ecrire meme si Calc a ouvert le fichier
     charger_piece     envoie isoforma_piece_test.stl a l'Orca ouverte (opener.py, version 0.17.1)
@@ -31,11 +32,14 @@ Messages JSON entre la page (tab_page.py) et le plugin :
                       le dossier du plugin n'est ouvert que si l'envoi a echoue
     ouvrir_dossier    ouvre le dossier du plugin dans l'explorateur de fichiers
   plugin -> page   {"type": "etat" | "signature" | "verrou" | "erreur" | "info", "req": n, "action": ..., ...}
+    calcul            l'apprentissage est a refaire : il se fait dans un fil a part, pour ne pas figer Orca
+                      (version 0.18) ; « pret » arrive quand il est fini, et la page demande « reprendre »
 """
 import json
 import math
 import os
 import re
+import threading
 import time
 
 from . import __version__, opener
@@ -199,11 +203,67 @@ def signature(paths):
     return "|".join(out)
 
 
-def _fit(paths, journal):
-    measures = mf.read(paths["mesures"])
+_CAL = {}             # dernier apprentissage : {empreinte des fichiers: Calibration ou exception}
+_BUSY = set()         # empreintes en cours de calcul dans un fil
+_LOCK = threading.Lock()
+
+
+def _cal_key(paths):
+    """Ce dont depend l'apprentissage : les fichiers (pas le verrou de Calc) et la langue des remarques."""
+    return (paths["mesures"], signature(paths).rsplit("|", 1)[0], i18n.lang())
+
+
+def _compute(key, measures, journal):
     t_room = next((e.get("t_room") for e in reversed(journal)
                    if isinstance(e, dict) and isinstance(e.get("t_room"), (int, float))), 22.0)
-    return calibration.fit(measures, journal, t_room=t_room)
+    try:
+        cal = calibration.fit(measures, journal, t_room=t_room)
+    except Exception as e:          # gardee : sinon la page redemanderait le meme calcul sans fin
+        cal = e
+    with _LOCK:
+        _CAL.clear()
+        _CAL[key] = cal
+        _BUSY.discard(key)
+    return cal
+
+
+def _fit(paths, journal):
+    """Apprentissage des fichiers actuels, garde tant qu'ils ne changent pas."""
+    key = _cal_key(paths)
+    with _LOCK:
+        cal = _CAL.get(key)
+    if cal is None:
+        cal = _compute(key, mf.read(paths["mesures"]), journal)
+    if isinstance(cal, Exception):
+        raise cal
+    return cal
+
+
+def _fit_later(paths, post):
+    """Lance l'apprentissage dans un fil s'il n'est pas deja connu. False : rien a attendre (deja fait, ou
+    fil refuse par Orca : _fit le fera alors tout de suite). Les fichiers sont lus ici, pas dans le fil."""
+    key = _cal_key(paths)
+    with _LOCK:
+        if key in _CAL:
+            return False
+        if key in _BUSY:
+            return True
+        _BUSY.add(key)
+
+    def work():
+        _compute(key, measures, journal)
+        try:
+            post({"type": "pret"})
+        except Exception:           # onglet ferme entre-temps
+            pass
+    try:
+        measures, journal = mf.read(paths["mesures"]), learning.load_journal(paths["journal"])
+        threading.Thread(target=work, daemon=True).start()
+    except Exception:
+        with _LOCK:
+            _BUSY.discard(key)
+        return False
+    return True
 
 
 def _notes(cal):
@@ -282,7 +342,7 @@ def _exports(journal):
                 objs.append(name)
         out.append({"id": e["id"], "date": _date_label(e.get("date")), "filament": _filament_of(e),
                     "matiere": e.get("matiere") or "", "objets": objs, "applique": bool(e.get("applique")),
-                    "piece_test": any(tp.KEY in o.lower() for o in objs)})
+                    "piece_test": any(tp.KEY in o.lower() for o in objs), "proches": e.get("proches")})
         if len(out) >= MAX_EXPORTS:
             break
     return out
@@ -412,10 +472,25 @@ def _summary(cal, journal, fil):
         "k": _r(m.k), "sk": _r(m.sk), "b": _r(m.b), "sb": _r(m.sc / max(m.k, 0.2)), "kz": _r(m.kz), "skz": _r(m.skz),
         "n_xy": m.n_xy, "n_z": m.n_z, "impressions": len(m.prints),
         "fit_pct": _r(m.fit_pct, 1), "noise_pct": _r(m.noise_pct, 1), "unc_pct": _r(m.unc_pct, 1),
-        "cv_pct": _r(m.cv_pct, 1), "cv_n": m.cv_n, "objectif": calibration.GOAL,
+        "cv_pct": _r(m.cv_pct, 1), "cv_n": m.cv_n, "objectif": calibration.GOAL, "retrait_100": _shrink_100(m),
         "ecrasement": squish,
         "rapport": cal.report(fil, _latest(journal), fam),
     }
+
+
+def _starting_point(cal, journal, fil):
+    """Une ligne du tableau « Tes filaments » : d'ou part la correction de ce filament."""
+    m = cal.material(fil, _family_for(fil, cal, journal))
+    return {"filament": fil, "famille": m.family, "base": m.base, "k": _r(m.k), "n": m.n_xy + m.n_z,
+            "impressions": len(m.prints), "cv_pct": _r(m.cv_pct, 1)}
+
+
+def _shrink_100(m):
+    """Retrait habituel en mm sur 100 mm (pour dire l'erreur en mm), None pour une matiere qui cristallise."""
+    p = MATERIALS.get(m.family)
+    if not p or p.get("cryst") or not p["alpha"]:
+        return None
+    return _r(100.0 * m.k * p["alpha"] * (p["t_lock"] - 22.0))
 
 
 def state(paths, filament=None, prefer=None):
@@ -464,8 +539,7 @@ def state(paths, filament=None, prefer=None):
             "precision_mm": _r(cal.sigma_read),
             "dispersion_mm": _r(cal.sigma_extra),
             "conseils": cal.advice(_latest(journal)),
-            "appris": [{"filament": g, "k": _r(m.k), "impressions": len(m.prints)}
-                       for g, m in sorted(cal.materials.items())],
+            "filaments": [_starting_point(cal, journal, f) for f in fils],
             "filament": _summary(cal, journal, sel),
         },
     }
@@ -756,7 +830,7 @@ def _done_text(action, res, st):
     tail = (T("Apprentissage refait sur %d mesure(s).") % learn["n_utilisees"]) if learn["n_utilisees"] else \
         T("Pas encore de mesure exploitable pour l'apprentissage.")
     if learn["n_ignorees"]:
-        tail += T(" %d mise(s) de côté : la raison est affichée à côté.") % learn["n_ignorees"]
+        tail += T(" %d mise(s) de côté : la raison est dans « Précision ».") % learn["n_ignorees"]
     if action == "enregistrer_test":
         head = T("Enregistré : %d cote(s) sur %d.") % (res.get("n", 0), len(COTES))
     elif action == "ajouter_piece":
@@ -828,7 +902,18 @@ def load_piece(folder, msg):
                    "« Ouvrir le dossier »."))
 
 
-def _dispatch(msg, folder):
+def _state_reply(paths, view, action, res, post):
+    """Etat complet apres une action (res : resultat d'une ecriture, ou None), tout de suite si
+    l'apprentissage est connu ; sinon « calcul », et la page redemandera avec « reprendre »."""
+    if post is not None and _fit_later(paths, post):
+        return {"type": "calcul", "suite": {"action": action, "res": res, "vue": view}}
+    if res is None:
+        return {"type": "etat", "etat": state(paths, view)}
+    st = state(paths, view, prefer=res.get("filament"))
+    return {"type": "etat", "etat": st, "ok": True, "message": _done_text(action, res, st)}
+
+
+def _dispatch(msg, folder, post=None):
     if folder is None:
         from . import plugin
         folder = plugin.ensure_files()
@@ -847,20 +932,25 @@ def _dispatch(msg, folder):
         return load_piece(folder, msg)
     view = msg.get("vue")
     if action in ("etat", "apprendre"):
-        return {"type": "etat", "etat": state(paths, view)}
+        return _state_reply(paths, view, action, None, post)
+    if action == "reprendre":
+        after = msg.get("suite") if isinstance(msg.get("suite"), dict) else {}
+        msg["action"] = after.get("action")
+        res = after.get("res") if msg["action"] in WRITERS and isinstance(after.get("res"), dict) else None
+        return _state_reply(paths, view, msg["action"], res, post)
     if action in WRITERS:
         if mf.locked(paths["mesures"]) and not msg.get("force"):
             return {"type": "verrou", "message": T(LOCK_TEXT)}
         res = WRITERS[action](paths, msg)
         if res.get("type") != "ok":
             return res
-        st = state(paths, view, prefer=res.get("filament"))
-        return {"type": "etat", "etat": st, "ok": True, "message": _done_text(action, res, st)}
+        return _state_reply(paths, view, action, res, post)
     return _err(T("Action inconnue : %s") % action)
 
 
-def handle_message(msg, folder=None):
-    """Message de la page -> reponse (dict JSON). Ne leve jamais d'exception."""
+def handle_message(msg, folder=None, post=None):
+    """Message de la page -> reponse (dict JSON). Ne leve jamais d'exception. post : fonction qui envoie un
+    message a la page ; donnee, l'apprentissage se fait dans un fil a part."""
     try:
         if isinstance(msg, (bytes, bytearray)):
             msg = msg.decode("utf-8")
@@ -871,7 +961,7 @@ def handle_message(msg, folder=None):
     except (ValueError, UnicodeDecodeError):
         return {"type": "erreur", "message": T("Message illisible.")}
     try:
-        out = _dispatch(msg, folder)
+        out = _dispatch(msg, folder, post)
     except Exception as e:      # ne jamais faire planter Orca
         out = _err(T("Erreur du plugin : %s") % e)
     out["req"] = msg.get("req")

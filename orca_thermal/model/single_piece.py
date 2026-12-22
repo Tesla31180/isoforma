@@ -5,8 +5,8 @@ apprend assez pour reussir un premier essai sur ses propres pieces ; des mesures
 pieces affinent ensuite. Elle reunit ce que la tour et l'etalon apprenaient :
 
     fond         carre 86 x 2 mm, sur le plateau
-    paroi fine   boite carree de 86 mm, paroi de 3 mm, de 0 a 25 mm, ouverte en haut
-    colonne      rond 70 (de 0 a 35), carre 45 (35-47), rond 30 (47-59), rond 15 (59-71), posee sur le fond
+    paroi fine   boite carree de 86 mm, paroi de 3 mm, de 0 a 10 mm, ouverte en haut
+    colonne      rond 70 (de 0 a 20), carre 45 (20-28), rond 30 (28-36), rond 15 (36-44), posee sur le fond
     trou de 8 mm au centre, traversant toute la piece
 
   - paroi fine, mesuree dehors et dedans comme le tube de 120 mm : appris sur une piece pleine seule, le
@@ -20,7 +20,10 @@ pieces affinent ensuite. Elle reunit ce que la tour et l'etalon apprenaient :
     la boite et le rond pour glisser les becs interieurs ; rien n'est imprime dans le vide.
   - boite de 86 mm et non 100 (version 0.17.7, demande de l'utilisateur) : le haut de la colonne est a
     35,5 mm du bord, a portee des machoires de 40 mm d'un pied a coulisse classique, qui en couvrent 4,5 mm
-    (hauteur totale mesurable ; a 90 mm, seulement 2,5 mm).
+    (hauteur totale mesurable ; a 90 mm, seulement 2,5 mm) ;
+  - 44 mm de haut et non 71 (version 0.18, demande de l'utilisateur) : 48 g au lieu de 80 et 1 h 20 au lieu
+    de 2 h 13, pour une precision d'apprentissage egale (400 tirages simules : 11,3 % contre 12,4 %).
+    Raccourcir la largeur a 60 mm ferait 33 g, mais l'ampleur du retrait s'y lirait moins bien.
 
 Elle se mesure par son plan de mesure (onglet, partie « Tes propres pieces »), avec jusqu'a 12 cotes au
 lieu de 8. Le plugin ecrit le fichier STL dans son dossier (STL_NAME). Les mesures deja faites sur la tour
@@ -32,9 +35,9 @@ import struct
 KEY = "isoforma_piece_test"
 STL_NAME = "isoforma_piece_test.stl"
 MAX_ITEMS = 12                       # cotes du plan de mesure de cette piece (8 pour les autres)
-BOX, WALL, BOX_TOP, FLOOR = 86.0, 3.0, 25.0, 2.0     # boite a paroi fine et son fond
-STAGES = (("rond", 70.0, 0.0, 35.0), ("carre", 45.0, 35.0, 47.0), ("rond", 30.0, 47.0, 59.0),
-          ("rond", 15.0, 59.0, 71.0))      # colonne : (forme, taille, de z, a z), posee sur le fond
+BOX, WALL, BOX_TOP, FLOOR = 86.0, 3.0, 10.0, 2.0     # boite a paroi fine et son fond
+STAGES = (("rond", 70.0, 0.0, 20.0), ("carre", 45.0, 20.0, 28.0), ("rond", 30.0, 28.0, 36.0),
+          ("rond", 15.0, 36.0, 44.0))      # colonne : (forme, taille, de z, a z), posee sur le fond
 HEIGHT = STAGES[-1][3]
 CENTER_HOLE = 8.0
 SEGMENTS = {70.0: 180, 30.0: 120, 15.0: 90, 8.0: 64}
@@ -204,8 +207,7 @@ def write_stl(path):
 
 
 def ensure_stl(path):
-    """Ecrit la piece test si elle manque ou n'est plus la bonne (version 0.17.7 : boite de 90 mm au lieu de
-    100). True si le fichier a ete (re)ecrit. Les mesures des pieces deja imprimees ne dependent pas de ce
+    """Ecrit la piece test si elle manque ou n'est plus la bonne (version changee depuis). True si le fichier a ete (re)ecrit. Les mesures des pieces deja imprimees ne dependent pas de ce
     fichier : leurs cotes viennent de leur G-code."""
     want = stl_bytes()
     try:
