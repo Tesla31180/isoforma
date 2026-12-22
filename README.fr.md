@@ -6,7 +6,7 @@
 
 Le plastique rétrécit en refroidissant. IsoForma calcule, pour chaque point de ta pièce, de combien il va bouger, et l'imprime d'avance à l'opposé. Une fois froide, la pièce a la forme et les dimensions de ton modèle 3D. C'est automatique : tu exportes ton G-code comme d'habitude.
 
-Version 0.18.1 · Licence GNU GPL v3 · Auteurs : Tesla31 (pour l'idée) et notre ami Claude pour le code
+Version 0.18.2 · Licence GNU GPL v3 · Auteurs : Tesla31 (pour l'idée) et notre ami Claude pour le code
 
 ## Ce qu'il fait
 

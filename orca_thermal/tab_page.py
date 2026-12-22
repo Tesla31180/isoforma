@@ -140,6 +140,7 @@ main .guide{max-width:none;padding:18px 24px 24px}
       <div class="actions">
         <button class="btn primary pl-save" type="submit" id="save-plan">Enregistrer et apprendre</button>
         <span class="small muted" id="plan-hint"></span>
+        <span id="plan-forget"></span>
       </div>
       <p class="pl-info" id="plan-info"></p>
     </form>
@@ -359,6 +360,7 @@ function renderPlan(){
   var pc=cur();
   $$(".pl-pick").forEach(function(x){x.hidden=!pc;});$("#p-piece-pick").hidden=ps.length<2;
   $("#plan-empty").hidden=!!pc;$("#plan-body").hidden=!pc;
+  renderForget();
   if(!pc)return;
   var d=S.planDrafts[planKey()],e=exportOf(S.exp)||{};
   $("#plan-info").innerHTML="Imprimée le "+esc(e.date)+" avec le filament <b>"+esc(e.filament||"?")+"</b>"+(e.matiere?" ("+esc(e.matiere)+")":"")+", "+(e.applique?"plugin actif.":"plugin désactivé à cet export.")
@@ -463,7 +465,7 @@ function drawPlan(pc,c){
   var svg=$("#plan-svg");svg.setAttribute("viewBox","0 0 "+W+" "+H.toFixed(0));svg.innerHTML=h;
 }
 $("#p-export").addEventListener("change",function(e){openPlan(e.target.value);});
-function openPlan(id){S.exp=id;S.piece=null;S.focus=null;hideLocks();renderPlan();var x=exportOf(id);if(x&&x.filament&&x.filament!==S.filament&&S.etat.filaments.indexOf(x.filament)>=0)send({action:"apprendre",vue:x.filament});}
+function openPlan(id){S.exp=id;S.forget=null;S.piece=null;S.focus=null;hideLocks();renderPlan();var x=exportOf(id);if(x&&x.filament&&x.filament!==S.filament&&S.etat.filaments.indexOf(x.filament)>=0)send({action:"apprendre",vue:x.filament});}
 $("#p-piece").addEventListener("change",function(e){S.piece=e.target.value;S.focus=null;hideLocks();renderPlan();});
 $("#plan-rows").addEventListener("input",function(e){var tr=e.target.closest("tr");S.planDrafts[planKey()]=capturePlan();updatePlanRow(tr);validatePlan();});
 $("#plan-rows").addEventListener("focusin",function(e){var id=e.target.closest("tr").dataset.p;if(id!==S.focus)pick(id);});
@@ -490,13 +492,28 @@ function ownRow(r){
   var del=S.confirm===r.ligne?'<span class="confirm">Supprimer ?<button class="btn link" type="button" data-yes="'+r.ligne+'">Oui</button><button class="btn link" type="button" data-no="1">Non</button></span>':'<button class="btn link" type="button" data-del="'+r.ligne+'" aria-label="Supprimer la mesure '+esc(r.piece)+" "+esc(where(r))+'">Supprimer</button>';
   return "<tr><td>"+esc(where(r))+(r.id_export&&exportOf(r.id_export)?"":'<small class="muted" style="display:block">'+esc(r.date+" · "+shortName(r.piece))+"</small>")+(r.remarque&&!r.plan?'<small class="muted" style="display:block">'+esc(r.remarque)+"</small>":"")+'</td><td class="num">'+(r.voulue!=null?fmt(r.voulue,2):"—")+'</td><td class="num">'+(r.moyenne!=null?fmt(r.moyenne,3):"—")+'</td><td class="num">'+(r.ecart!=null?sfmt(r.ecart,2):"—")+'</td><td class="st">'+st+"</td><td>"+del+"</td></tr>";
 }
+/* retirer une impression des listes : dans Mesurer et dans Mes impressions */
+function forgetHtml(id){
+  var n=(S.etat.lectures_par_export||{})[id]||0;
+  if(S.forget===id)return '<span class="confirm">'+(n?(n>1?"Retirer cette impression ? Ses "+n+" cotes déjà tapées seront effacées.":"Retirer cette impression ? Sa cote déjà tapée sera effacée."):"Retirer cette impression des listes ?")+'<button class="btn link" type="button" data-fyes="'+esc(id)+'">Oui, retirer</button><button class="btn link" type="button" data-fno="1">Non</button></span>';
+  return '<button class="btn link" type="button" data-fask="'+esc(id)+'" title="Pour une impression annulée : elle disparaît des listes">Retirer de la liste</button>';
+}
+function forgetClick(d){
+  if(d.fask){S.forget=d.fask;return "[data-fno]";}
+  if(d.fno){S.forget=null;return "[data-fask]";}
+  if(d.fyes&&!S.busy){S.forget=null;delete S.drafts[d.fyes];write({action:"oublier",id_export:d.fyes});}
+  return null;
+}
+function renderForget(){$("#plan-forget").innerHTML=S.exp?forgetHtml(S.exp):"";}
+$("#plan-forget").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;var f=forgetClick(b.dataset);
+  renderForget();if(f&&$(f,this))$(f,this).focus();
+});
 function impBody(id,rows,e){
   var h='<div class="row">';
   if(e&&pieces(id).length)h+='<button class="btn" type="button" data-plan="'+esc(id)+'">Mesurer ou corriger</button>';
   if(e&&e.objets.some(isTestName)&&$('#groupe option[value="'+id+'"]'))h+='<button class="btn" type="button" data-tube="'+esc(id)+'">Voir ses 13 cotes</button>';
-  if(e){var n=(S.etat.lectures_par_export||{})[id]||0;
-    if(S.forget===id)h+='<span class="confirm">'+(n?(n>1?"Retirer cette impression ? Ses "+n+" cotes déjà tapées seront effacées.":"Retirer cette impression ? Sa cote déjà tapée sera effacée."):"Retirer cette impression des listes ?")+'<button class="btn link" type="button" data-fyes="1">Oui, retirer</button><button class="btn link" type="button" data-fno="1">Non</button></span>';
-    else h+='<button class="btn link" type="button" data-fask="'+esc(id)+'" title="Pour une impression annulée : elle disparaît des listes">Retirer de la liste</button>';}
+  if(e)h+=forgetHtml(id);
   h+="</div>";
   if(e&&e.proches)h+='<p class="warn">'+"Des pièces étaient trop proches sur le plateau ("+esc(e.proches[1].map(shortName).join(", "))+") : la simulation les a calculées comme une seule. Écarte-les d'au moins "+esc(e.proches[0])+" mm et réexporte.</p>";
   if(rows.length)h+='<table><thead><tr><th scope="col">Mesure</th><th scope="col">Voulue</th><th scope="col">Moyenne</th><th scope="col">Écart</th><th scope="col">Prise en compte</th><th scope="col"><span hidden>Supprimer</span></th></tr></thead><tbody>'+rows.map(ownRow).join("")+"</tbody></table>";
@@ -522,10 +539,8 @@ $("#imps").addEventListener("click",function(e){
   else if(d.del!==undefined){S.confirm=Number(d.del);f="[data-yes]";}
   else if(d.no!==undefined)S.confirm=null;
   else if(d.yes!==undefined){var r=S.etat.mes_pieces.filter(function(x){return x.ligne===Number(d.yes);})[0];S.confirm=null;if(r&&!S.busy)write({action:"supprimer",ligne:r.ligne,texte:r.texte});}
-  else if(d.fask){S.forget=d.fask;f="[data-fno]";}
-  else if(d.fno)S.forget=null;
-  else if(d.fyes){if(S.busy)return;var id=S.forget;S.forget=null;delete S.drafts[id];write({action:"oublier",id_export:id});}
-  renderImps();if(f&&$(f))$(f).focus();
+  else f=forgetClick(d);
+  renderImps();if(f&&$(f,this))$(f,this).focus();
 });
 
 /* ---------- cote libre ---------- */

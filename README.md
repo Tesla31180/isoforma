@@ -6,7 +6,7 @@
 
 Plastic shrinks as it cools. IsoForma works out, for every point of your part, how far it will move, and prints it the opposite way in advance. Once cold, the part has the shape and the dimensions of your 3D model. It is automatic: you export your G-code as usual.
 
-Version 0.18.1 · License GNU GPL v3 · Authors: Tesla31 (for the idea) and our friend Claude for the code
+Version 0.18.2 · License GNU GPL v3 · Authors: Tesla31 (for the idea) and our friend Claude for the code
 
 ## What it does
 
