@@ -276,7 +276,8 @@ function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){retur
 function num(v){var s=String(v==null?"":v).trim().replace(/[\s\u00a0\u202f]/g,"").replace(",",".");if(!s)return null;if(!/^\+?(\d+\.?\d*|\.\d+)$/.test(s))return NaN;return parseFloat(s);}
 function fmt(v,d){if(v==null||!isFinite(v))return "—";var t=Math.abs(v).toFixed(d==null?2:d).replace(".",",");return (v<0&&Number(t.replace(",","."))!==0?"−":"")+t;}
 function sfmt(v,d){if(v==null||!isFinite(v))return "—";var t=fmt(v,d);return (v>0&&t.replace(/[0,]/g,"")!==""?"+":"")+t;}
-function setStatus(t,k){var el=$("#status");el.textContent=t||"";el.className="status"+(k?" "+k:"");}
+var statusTimer=0;
+function setStatus(t,k){var el=$("#status");clearTimeout(statusTimer);el.textContent=t||"";el.className="status"+(k?" "+k:"");if(k==="ok")statusTimer=setTimeout(setStatus,8000);}
 function cote(k){return S.etat.cotes.filter(function(c){return c.cle===k;})[0];}
 function group(){return (S.etat&&S.etat.pieces_test||[]).filter(function(g){return g.id_export===S.groupe;})[0];}
 function plural(n,one,many){return n+" "+(n>1?many:one);}
