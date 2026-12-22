@@ -6,7 +6,7 @@
 
 Plastic shrinks as it cools. IsoForma works out, for every point of your part, how far it will move, and prints it the opposite way in advance. Once cold, the part has the shape and the dimensions of your 3D model. It is automatic: you export your G-code as usual.
 
-Version 0.18.2 · License GNU GPL v3 · Authors: Tesla31 (for the idea) and our friend Claude for the code
+Version 0.19.0 · License GNU GPL v3 · Authors: Tesla31 (for the idea) and our friend Claude for the code
 
 ## What it does
 
@@ -38,7 +38,7 @@ IsoForma works without any measurement, from physics and published material valu
 
 A standard 150 mm caliper is enough: the plans only ask for what its jaws can reach.
 
-The tab has five sections: **Measure** (table and drawing side by side), **My prints**, **Precision**, **Guide** and **Settings**.
+The tab has four sections: **Measure** (the list of prints, the dimensions to type or delete, and the drawing), **Precision**, **Guide** and **Settings**.
 
 A new filament starts from what its material has already learned: "wood PLA" starts from your measured PLA. A material never measured starts from the raw simulation. Fibre-filled versions (CF, GF) count as separate materials.
 

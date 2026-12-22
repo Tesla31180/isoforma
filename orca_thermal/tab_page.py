@@ -14,10 +14,10 @@ h1{font-size:17px;margin:0;font-weight:650}h2{font-size:18px;margin:0;font-weigh
 .view-tab{min-height:50px;padding:0 15px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font-weight:600}
 .view-tab:hover{color:var(--ink)}.view-tab[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
 .head-sum{font-size:13px;color:var(--muted);padding:8px 0}.head-sum b{color:var(--ink)}
-.messages{position:sticky;top:0;z-index:5;max-width:1240px;margin:0 auto;padding:0 24px}
+.messages{position:sticky;top:0;z-index:5;max-width:1400px;margin:0 auto;padding:0 24px}
 .status{margin:10px 0 0;padding:9px 14px;border-radius:8px;background:var(--panel);border:1px solid var(--line)}.status:empty{display:none}.status.ok{background:var(--ok-soft);border-color:var(--ok)}.status.warn{background:var(--warm-soft);border-color:var(--warm);color:var(--ink)}
 .note{background:var(--warm-soft);border:1px solid var(--warm);padding:10px 14px;border-radius:8px;margin:10px 0 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-main{max-width:1240px;margin:0 auto;padding:14px 24px 28px}main.mid{max-width:1000px}
+main{max-width:1240px;margin:0 auto;padding:14px 24px 28px}main.mid{max-width:1000px}#view-mesurer{max-width:1400px}.rappel{flex:1 1 420px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px}.pad{padding:16px 18px}
 .bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 16px;margin-bottom:10px}
 label.pick{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}label.grow{flex:1 1 280px}
@@ -29,7 +29,7 @@ input[aria-invalid=true]{border-color:var(--warm);background:var(--warm-soft)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.btn.sent,.btn.sent:disabled{background:var(--ok);border-color:var(--ok);color:var(--ok-ink);opacity:1}.btn:disabled{opacity:.5;cursor:default}
 .btn.link{border:0;background:none;color:var(--accent);padding:0 6px;min-height:32px}.btn.danger{background:var(--warm);border-color:var(--warm);color:light-dark(#fff,#2b1306)}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}.seg button{min-height:40px;padding:0 14px;border:0;background:none;color:var(--muted);font-weight:600}.seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--ink)}
-.rappel{font-size:13px;margin:0 0 12px;color:var(--muted)}.rappel b{color:var(--ink)}
+.rappel{font-size:13px;margin:0;align-self:center;color:var(--muted)}.rappel b{color:var(--ink)}
 .duo{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}.duo>form{flex:999 1 580px;min-width:0;overflow:hidden}.duo>aside{flex:1 1 340px;position:sticky;top:12px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th{font-size:12.5px;font-weight:600;color:var(--muted);text-align:left;padding:8px 6px}td{padding:3px 6px;border-top:1px solid var(--line);vertical-align:middle}
@@ -44,7 +44,7 @@ td.dev{font-weight:600;white-space:nowrap;min-width:128px;font-size:13px}td.dev 
 .step .chips{display:flex;flex-wrap:wrap;gap:6px;padding:16px 18px 0}.chips button{flex:1 1 36px;min-height:40px;border:0;border-radius:8px;background:var(--soft);font-weight:650}.chips button.done{background:var(--accent-soft)}.chips button.on{background:var(--accent);color:var(--accent-ink)}
 .step thead{display:none}.step .pl-table,.step .pl-rows{display:block}.step .pl-rows tr{display:none}.step .pl-rows tr.focus{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:20px 18px;cursor:default}.step .pl-rows tr.focus td{border:0;background:none;padding:0}
 .step td.lab{grid-column:1/-1;font-size:24px;font-weight:650}.step td.lab b{width:auto;margin-right:12px}.step td.lab small{font-weight:400;font-size:13px;margin-top:4px}
-.step td[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:var(--muted);margin-bottom:6px}.step td.want,.step td.dev{grid-column:1/-1;font-size:16px}.step td.want{display:flex;align-items:center;gap:8px}.step td.want::before{margin:0}
+.step td[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:var(--muted);margin-bottom:6px}.step td.want,.step td.dev,.step td.del{grid-column:1/-1;font-size:16px}.step td.want{display:flex;align-items:center;gap:8px}.step td.want::before{margin:0}
 .step .pl-rows input.n{width:100%;height:62px;font-size:26px;border-width:2px;border-radius:10px;padding:0 14px}.step .step-nav{display:flex;gap:10px;padding:0 18px 18px}.step .step-nav .primary{padding:0 24px}
 aside h2{font-size:16px}.pl-caption{margin:4px 0 8px;color:var(--muted);font-size:13px;min-height:56px}
 .plan-fig{display:block;width:100%;max-width:420px;margin:0 auto;height:auto}.plan-fig text{font:12px "Segoe UI",sans-serif;fill:var(--muted)}
@@ -53,9 +53,12 @@ aside h2{font-size:16px}.pl-caption{margin:4px 0 8px;color:var(--muted);font-siz
 .plan-fig .on .cl{stroke:var(--mark);stroke-width:2.6;stroke-dasharray:none;opacity:1}.plan-fig .on .lab{fill:var(--mark);font-weight:700;font-size:15px}
 .plan-fig .cut{fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.4;fill-rule:evenodd}.plan-fig .jaw{fill:var(--mark)}
 .empty ol{margin:8px 0 10px 20px;padding:0}.empty li{margin:6px 0}code{font-size:12px;word-break:break-all}
-.imps{list-style:none;margin:12px 0 0;padding:0;overflow:hidden}.imps>li+li{border-top:1px solid var(--line)}
-.imp{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;width:100%;min-height:52px;padding:8px 18px;border:0;background:none;text-align:left}.imp:hover{background:var(--soft)}.imp b{flex:1 1 220px}.imp span{color:var(--muted)}.imp .cnt{flex:0 0 90px;text-align:right;color:var(--ink)}.imp .chev{flex:0 0 14px;transition:transform .15s}.imp[aria-expanded=true] .chev{transform:rotate(90deg)}
-.imp-body{padding:12px 18px 16px;overflow-x:auto}.imp-body .row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 10px}
+.work{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start}.work .duo>form{flex-basis:560px}.work .duo>aside{flex-basis:280px}.work input.n,.pl-rows input.v{width:62px}.step .pl-rows input.v{width:90px}td.del .confirm{flex-wrap:nowrap;white-space:nowrap;gap:0}.work td.dev{min-width:108px;line-height:1.25}.work td.dev .muted{display:block}
+.imps{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;padding-bottom:6px}.imps h2{font-size:12.5px;color:var(--muted);padding:12px 16px 4px}
+.imp{display:block;width:100%;min-height:52px;padding:7px 14px 7px 12px;border:0;border-left:4px solid transparent;background:none;text-align:left}.imp:hover{background:var(--soft)}.imp[aria-current=true]{background:var(--accent-soft);border-left-color:var(--accent)}.imp b,.imp small{display:block;overflow-wrap:anywhere}.imp small{color:var(--muted);font-size:12.5px}
+.imp-head{padding:12px 16px;margin-bottom:12px}.imp-head .row{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}.imp-head .row p{flex:1 1 200px;margin:0}.imp-head>p{margin:8px 0 0}
+#others{margin-top:16px;overflow-x:auto}#others:empty{display:none}#others h3{padding:12px 16px 4px}
+.trash{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:8px;background:none;color:var(--muted)}.trash:hover{color:var(--warm);background:var(--soft)}td.del{width:44px;padding:0 4px}tr.ask td.dev{display:none}
 td.st{font-size:12.5px}td.st small{display:block;color:var(--muted)}td.num{white-space:nowrap}.used{color:var(--ok)}.ign{color:var(--warm)}
 .confirm{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;color:var(--warm);font-weight:600;font-size:13px}
 .own-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 14px;align-items:end}.own-grid label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}.own-grid .wide{grid-column:span 2}.own-grid .full{grid-column:1/-1}
@@ -86,6 +89,7 @@ pre.report{white-space:pre-wrap;font:12px/1.45 ui-monospace,Consolas,monospace;b
 .guide .small{font-size:12px;color:var(--muted)}.guide .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .g-toc{background:var(--soft);border-radius:10px;padding:10px 14px;margin:10px 0 4px}.g-toc ol{margin:0;padding-left:4px;columns:2;column-gap:28px;list-style:none}.g-toc li{margin:2px 0}.g-toc a{color:var(--accent);text-decoration:none}.g-toc a:hover{text-decoration:underline}code{font-size:11px;word-break:break-all}
 main .guide{max-width:none;padding:18px 24px 24px}
+@media (max-width:1180px){.work{grid-template-columns:minmax(0,1fr)}.imps{position:static;max-height:230px;display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}.imps h2{grid-column:1/-1}}
 @media (max-width:880px){.test-grid{grid-template-columns:1fr}.tiles,.own-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.duo>aside{position:static}.top,main,.messages{padding-left:14px;padding-right:14px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
@@ -97,7 +101,6 @@ main .guide{max-width:none;padding:18px 24px 24px}
   </div>
   <div class="views" role="tablist" aria-label="Parties de l'onglet">
     <button class="view-tab" type="button" role="tab" id="tab-mesurer" aria-controls="view-mesurer" aria-selected="true">Mesurer</button>
-    <button class="view-tab" type="button" role="tab" id="tab-impressions" aria-controls="view-impressions" aria-selected="false">Mes impressions</button>
     <button class="view-tab" type="button" role="tab" id="tab-precision" aria-controls="view-precision" aria-selected="false">Précision</button>
     <button class="view-tab" type="button" role="tab" id="tab-guide" aria-controls="view-guide" aria-selected="false">Guide</button>
     <button class="view-tab" type="button" role="tab" id="tab-reglages" aria-controls="view-reglages" aria-selected="false">Réglages</button>
@@ -112,48 +115,10 @@ main .guide{max-width:none;padding:18px 24px 24px}
 
 <main id="view-mesurer" role="tabpanel" aria-labelledby="tab-mesurer">
   <div class="bar">
-    <label class="pick grow pl-pick" hidden>Impression à mesurer<select id="p-export"></select></label>
-    <label class="pick" id="p-piece-pick" hidden>Pièce<select id="p-piece"></select></label>
-    <label class="pick pl-pick" hidden title="Celle de ton atelier si la pièce y est depuis 1 heure. 1 °C d'erreur fausse la mesure d'environ 2 % du retrait.">Température de la pièce (°C)<input class="pl-temp" type="text" id="p-temp" inputmode="decimal" autocomplete="off" placeholder="ex. 18,5"></label>
-    <div class="seg pl-pick" role="group" aria-label="Façon de saisir" hidden><button type="button" data-mode="table" aria-pressed="true">Tableau</button><button type="button" data-mode="step" aria-pressed="false">Une à la fois</button></div>
+    <p class="rappel"><b>Attends au moins 1 heure</b> que la pièce refroidisse, décollée du plateau. Pied à coulisse remis à zéro, 3 lectures par cote, <b>sans te presser</b> : <b>tes mesures font la précision de la simulation.</b></p>
     <button class="btn" type="button" id="load-piece">Charger la pièce test dans Orca</button>
+    <button class="btn" type="button" id="free-open">Ajouter une cote libre</button>
   </div>
-  <p class="rappel"><b>Attends au moins 1 heure</b> que la pièce refroidisse, décollée du plateau. Pied à coulisse remis à zéro, 3 lectures par cote, <b>sans te presser</b> : <b>tes mesures font la précision de la simulation.</b></p>
-  <section id="plan-empty" class="panel pad empty" hidden>
-    <h2>Une seule pièce test pour chaque filament</h2>
-    <ol>
-      <li>Clique sur <b>« Charger la pièce test dans Orca »</b>, juste au-dessus. Garde son nom, <b>isoforma_piece_test.stl</b> : c'est grâce à lui que le plugin la reconnaît.</li>
-      <li>Exporte le G-code avec le plugin actif, puis imprime-la.</li>
-      <li><b>Attends au moins 1 heure</b> qu'elle refroidisse, pièce décollée.</li>
-      <li>Reviens ici : ses 12 cotes à mesurer apparaissent, avec un dessin qui montre où poser le pied à coulisse.</li>
-    </ol>
-    <p class="muted">Cette seule pièce suffit pour un premier essai réussi sur tes propres pièces. Ensuite, chaque pièce exportée a son plan de mesure ici : <b>mesures-en une de temps en temps</b>, de préférence de plus de 50 mm, et la simulation devient de plus en plus juste.</p>
-  </section>
-  <div id="plan-body" class="duo" hidden>
-    <form id="plan-form" class="panel" novalidate aria-label="Cotes à mesurer">
-      <div class="chips" id="chips"></div>
-      <table class="pl-table">
-        <thead><tr><th scope="col">Cote</th><th scope="col">Voulue</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">Écart</th></tr></thead>
-        <tbody id="plan-rows" class="pl-rows"></tbody>
-      </table>
-      <div class="step-nav"><button class="btn" type="button" data-go="-1">Précédente</button><button class="btn primary" type="button" data-go="1">Cote suivante</button></div>
-      <div class="actions">
-        <button class="btn primary pl-save" type="submit" id="save-plan">Enregistrer et apprendre</button>
-        <span class="small muted" id="plan-hint"></span>
-        <span id="plan-forget"></span>
-      </div>
-      <p class="pl-info" id="plan-info"></p>
-    </form>
-    <aside class="panel pad" aria-label="Où poser le pied à coulisse">
-      <h2 id="plan-title"></h2>
-      <p class="pl-caption" id="plan-caption"></p>
-      <svg id="plan-svg" class="plan-fig" viewBox="0 0 380 430" role="img" aria-label="Pièce vue de face avec la hauteur choisie, et coupe vue de dessus avec les becs du pied à coulisse"></svg>
-    </aside>
-  </div>
-</main>
-
-<main id="view-impressions" class="mid" role="tabpanel" aria-labelledby="tab-impressions" hidden>
-  <div class="bar" style="justify-content:space-between"><div><h2>Mes impressions</h2><p class="muted" style="margin:2px 0 0">Une ligne par impression. Clique pour voir ses cotes, les corriger ou les retirer.</p></div><button class="btn" type="button" id="free-open">Ajouter une cote libre</button></div>
   <section id="free-zone" class="panel pad" hidden aria-labelledby="free-title">
     <h3 id="free-title" style="margin-bottom:10px">Une cote mesurée où tu veux</h3>
   <form id="own-form" class="own-grid" novalidate>
@@ -175,7 +140,48 @@ main .guide{max-width:none;padding:18px 24px 24px}
     <div class="full actions" style="margin-top:4px"><button class="btn primary" type="submit" id="add-own">Ajouter la mesure</button><span class="small muted" id="own-dev"></span></div>
   </form>
   </section>
-  <div id="imps"></div>
+  <section id="plan-empty" class="panel pad empty" hidden>
+    <h2>Une seule pièce test pour chaque filament</h2>
+    <ol>
+      <li>Clique sur <b>« Charger la pièce test dans Orca »</b>, juste au-dessus. Garde son nom, <b>isoforma_piece_test.stl</b> : c'est grâce à lui que le plugin la reconnaît.</li>
+      <li>Exporte le G-code avec le plugin actif, puis imprime-la.</li>
+      <li><b>Attends au moins 1 heure</b> qu'elle refroidisse, pièce décollée.</li>
+      <li>Reviens ici : ses 12 cotes à mesurer apparaissent, avec un dessin qui montre où poser le pied à coulisse.</li>
+    </ol>
+    <p class="muted">Cette seule pièce suffit pour un premier essai réussi sur tes propres pièces. Ensuite, chaque pièce exportée a son plan de mesure ici : <b>mesures-en une de temps en temps</b>, de préférence de plus de 50 mm, et la simulation devient de plus en plus juste.</p>
+  </section>
+  <div id="work" class="work" hidden>
+  <nav id="imps" class="panel imps" aria-label="Mes impressions"></nav>
+  <div>
+  <div id="imp-head" class="panel imp-head"></div>
+  <div class="bar" id="plan-bar">
+    <label class="pick" id="p-piece-pick" hidden>Pièce<select id="p-piece"></select></label>
+    <label class="pick" title="Celle de ton atelier si la pièce y est depuis 1 heure. 1 °C d'erreur fausse la mesure d'environ 2 % du retrait.">Température de la pièce (°C)<input class="pl-temp" type="text" id="p-temp" inputmode="decimal" autocomplete="off" placeholder="ex. 18,5"></label>
+    <div class="seg" role="group" aria-label="Façon de saisir"><button type="button" data-mode="table" aria-pressed="true">Tableau</button><button type="button" data-mode="step" aria-pressed="false">Une à la fois</button></div>
+  </div>
+  <div id="plan-body" class="duo" hidden>
+    <form id="plan-form" class="panel" novalidate aria-label="Cotes à mesurer">
+      <div class="chips" id="chips"></div>
+      <table class="pl-table">
+        <thead><tr><th scope="col">Cote</th><th scope="col">Voulue</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">Écart</th><th scope="col"><span hidden>Supprimer</span></th></tr></thead>
+        <tbody id="plan-rows" class="pl-rows"></tbody>
+      </table>
+      <div class="step-nav"><button class="btn" type="button" data-go="-1">Précédente</button><button class="btn primary" type="button" data-go="1">Cote suivante</button></div>
+      <div class="actions">
+        <button class="btn primary pl-save" type="submit" id="save-plan">Enregistrer et apprendre</button>
+        <span class="small muted" id="plan-hint"></span>
+      </div>
+      <p class="pl-info" id="plan-info"></p>
+    </form>
+    <aside class="panel pad" aria-label="Où poser le pied à coulisse">
+      <h2 id="plan-title"></h2>
+      <p class="pl-caption" id="plan-caption"></p>
+      <svg id="plan-svg" class="plan-fig" viewBox="0 0 380 430" role="img" aria-label="Pièce vue de face avec la hauteur choisie, et coupe vue de dessus avec les becs du pied à coulisse"></svg>
+    </aside>
+  </div>
+  <div id="others" class="panel"></div>
+  </div>
+  </div>
   <p class="muted small gap">Plusieurs copies identiques sur le plateau : un seul plan, mesure l'une d'elles. Une pièce trop compliquée pour le pied à coulisse n'a pas de plan : pas grave, elle est quand même corrigée. <b>Pas besoin de mesurer chaque impression</b> : une pièce bien mesurée de temps en temps suffit.</p>
   <details class="old-tube" id="tour-box" hidden>
     <summary>Ancienne pièce test : le tube de 120 mm</summary>
@@ -266,11 +272,11 @@ __GUIDE__
 "use strict";
 var $=function(s,r){return (r||document).querySelector(s);};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
-var VIEWS=["mesurer","impressions","precision","guide","reglages"];
+var VIEWS=["mesurer","precision","guide","reglages"];
 function showView(name){VIEWS.forEach(function(v){var on=v===name;$("#view-"+v).hidden=!on;$("#tab-"+v).setAttribute("aria-selected",on?"true":"false");});window.scrollTo(0,0);}
 VIEWS.forEach(function(v){$("#tab-"+v).addEventListener("click",function(){showView(v);});});
 $$(".g-toc a").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var t=document.getElementById(a.getAttribute("href").slice(1));if(t)t.scrollIntoView({behavior:"smooth",block:"start"});});});
-var S={etat:null,groupe:null,filament:null,drafts:{},busy:false,req:0,linked:false,last:null,confirm:null,planDrafts:{},forget:null,reset:false,exp:null,piece:null,focus:null,open:null,suites:[],mode:"table"};
+var S={etat:null,groupe:null,filament:null,drafts:{},busy:false,req:0,linked:false,last:null,confirm:null,planDrafts:{},forget:null,reset:false,exp:null,piece:null,focus:null,suites:[],mode:"table"};
 try{if(localStorage.getItem("isoforma_mode")==="step")S.mode="step";}catch(e){}
 
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -316,6 +322,8 @@ $("#force").addEventListener("click",function(){if(!S.last)return;var p=S.last;d
 function apply(st,wrote){
   if(wrote==="enregistrer_test"&&S.last)delete S.drafts[S.last.id_export];
   if(wrote==="enregistrer_plan"&&S.last)delete S.planDrafts[S.last.id_export+"|"+S.last.piece];
+  if(wrote==="supprimer"&&S.last&&S.last.brouillon){var dr=S.planDrafts[S.last.brouillon];if(dr&&dr.vals[S.last.plan])dr.vals[S.last.plan].mesures=["","",""];}
+  if(wrote==="ajouter_piece"&&S.last)S.exp=S.last.id_export||"-";
   /* la case ou l'on tape garde le curseur quand la page se met a jour */
   var at=document.activeElement,row=at&&at.closest&&at.closest("#plan-rows tr"),slot=row&&at.dataset?{p:row.dataset.p,s:at.dataset.v?"[data-v]":'[data-r="'+at.dataset.r+'"]'}:null;
   S.etat=st;S.filament=st.filament;
@@ -324,7 +332,7 @@ function apply(st,wrote){
   $("#lock").hidden=!st.verrou;
   if(wrote==="oublier"||wrote==="repartir_de_zero"){S.forget=null;S.reset=false;}
   $("#folder").textContent=st.dossier;
-  renderPlan();renderImps();renderOwn(wrote);renderGroups();renderTest();renderLearn();renderReset();
+  renderGroups();renderPlan();renderOwn(wrote);renderTest();renderLearn();renderReset();
   if(slot){var back=$('#plan-rows tr[data-p="'+slot.p+'"] '+slot.s);if(back)back.focus();}
   if(wrote)hideLocks();
   setBusy(false);
@@ -340,7 +348,6 @@ document.addEventListener("change",function(e){if(e.target.tagName==="SELECT")$$
 
 /* ---------- mesurer : le plan de chaque impression ---------- */
 function pieces(id){return ((S.etat&&S.etat.plans)||{})[id]||[];}
-function planExports(){return S.etat.exports.filter(function(e){return pieces(e.id).length;});}
 function cur(){return pieces(S.exp).filter(function(p){return p.nom===S.piece;})[0];}
 function planKey(){return S.exp+"|"+S.piece;}
 function coteOf(id){var pc=cur();return pc?pc.cotes.filter(function(c){return c.id===id;})[0]:null;}
@@ -349,18 +356,23 @@ function isTestName(o){return String(o).toLowerCase().indexOf("orca_thermal_tour
 function shortName(o){var n=String(o).toLowerCase();return n.indexOf("isoforma_piece_test")>=0?"Pièce test":(isTestName(o)?"Tube de 120 mm":n.indexOf("orca_thermal_etalon")>=0?"Pièce à étages":String(o).replace(/\.(stl|3mf|step|obj)$/i,""));}
 function names(e){var o=e.objets.map(shortName);return o.slice(0,3).join(", ")+(o.length>3?"…":"")||"?";}
 function exportLabel(e){return e.date+" · "+names(e)+" · "+(e.filament||e.matiere||"?")+(e.applique?"":" · plugin désactivé");}
-function planState(id){var n=0,t=0;pieces(id).forEach(function(p){p.cotes.forEach(function(c){t++;if(c.mesures.some(function(m){return m;}))n++;});});return n===0?"à mesurer":(n>=t?t+" cotes mesurées":plural(n,"cote","cotes")+" sur "+t);}
+function nRead(id){return (S.etat.lectures_par_export||{})[id]||0;}
+function planState(id){var t=0,n=nRead(id);pieces(id).forEach(function(p){t+=p.cotes.length;});return n?(t>n?plural(n,"cote","cotes")+" sur "+t:plural(n,"cote","cotes")):(t?"à mesurer":"sans plan");}
+/* mesures hors plan de l'impression choisie ; "-" : celles qui ne sont reliees a aucune impression de la liste */
+function otherRows(id){
+  var inPlan={};pieces(id).forEach(function(p){p.cotes.forEach(function(c){if(c.ligne!=null)inPlan[c.ligne]=1;});});
+  return S.etat.mes_pieces.filter(function(r){return id==="-"?!(r.id_export&&exportOf(r.id_export)):r.id_export===id&&!inPlan[r.ligne];}).reverse();
+}
 function renderPlan(){
-  var ex=planExports();
-  if(!ex.some(function(e){return e.id===S.exp;})){S.exp=ex.length?ex[0].id:null;S.focus=null;}
-  $("#p-export").innerHTML=ex.map(function(e){return '<option value="'+esc(e.id)+'"'+(e.id===S.exp?" selected":"")+">"+esc(exportLabel(e)+" · "+planState(e.id))+"</option>";}).join("");
+  var ex=S.etat.exports,loose=otherRows("-").length;
+  if(S.exp==="-"?!loose:!exportOf(S.exp)){var first=ex.filter(function(e){return pieces(e.id).length;})[0]||ex[0];S.exp=first?first.id:(loose?"-":null);S.focus=S.confirm=null;}
+  renderImps(loose);
   var ps=pieces(S.exp);
   if(!ps.some(function(p){return p.nom===S.piece;}))S.piece=ps.length?ps[0].nom:null;
   $("#p-piece").innerHTML=ps.map(function(p){return '<option value="'+esc(p.nom)+'"'+(p.nom===S.piece?" selected":"")+">"+esc(shortName(p.nom))+"</option>";}).join("");
   var pc=cur();
-  $$(".pl-pick").forEach(function(x){x.hidden=!pc;});$("#p-piece-pick").hidden=ps.length<2;
-  $("#plan-empty").hidden=!!pc;$("#plan-body").hidden=!pc;
-  renderForget();
+  $("#p-piece-pick").hidden=ps.length<2;
+  $("#plan-empty").hidden=!!S.exp;$("#work").hidden=!S.exp;$("#plan-bar").hidden=$("#plan-body").hidden=!pc;
   if(!pc)return;
   var d=S.planDrafts[planKey()],e=exportOf(S.exp)||{};
   $("#plan-info").innerHTML="Imprimée le "+esc(e.date)+" avec le filament <b>"+esc(e.filament||"?")+"</b>"+(e.matiere?" ("+esc(e.matiere)+")":"")+", "+(e.applique?"plugin actif.":"plugin désactivé à cet export.")
@@ -370,7 +382,7 @@ function renderPlan(){
     var dv=d&&d.vals[c.id],vals=dv?dv.mesures:c.mesures,V=dv?dv.voulue:fmtV(c.voulue);
     var note=c.etat==="ignoree"&&!dv?'<small class="warn">mise de côté : '+esc(c.note)+"</small>":"";
     var cells=[0,1,2].map(function(i){return '<td data-l="Lecture '+(i+1)+'"><input class="n" type="text" inputmode="decimal" autocomplete="off" data-r="'+i+'" value="'+esc(vals[i]||"")+'" aria-label="Cote '+esc(c.id)+", lecture "+(i+1)+'"></td>';}).join("");
-    return '<tr data-p="'+esc(c.id)+'"><td class="lab"><b>'+esc(c.id)+"</b>"+esc(c.libelle)+note+'</td><td class="want" data-l="Voulue (mm)"><input class="v" type="text" inputmode="decimal" autocomplete="off" data-v="1" value="'+esc(V)+'" aria-label="Cote '+esc(c.id)+', cote voulue"></td>'+cells+'<td class="dev"></td></tr>';
+    return '<tr data-p="'+esc(c.id)+'"><td class="lab"><b>'+esc(c.id)+"</b>"+esc(c.libelle)+note+'</td><td class="want" data-l="Voulue (mm)"><input class="v" type="text" inputmode="decimal" autocomplete="off" data-v="1" value="'+esc(V)+'" aria-label="Cote '+esc(c.id)+', cote voulue"></td>'+cells+'<td class="dev"></td><td class="del">'+delHtml(c)+"</td></tr>";
   }).join("");
   $("#p-temp").value=d?d.temp:pc.temp;
   var todo=pc.cotes.filter(function(c){return !c.mesures.some(function(m){return m;});})[0];
@@ -378,20 +390,30 @@ function renderPlan(){
   $$("#plan-rows tr").forEach(updatePlanRow);
   validatePlan();pick(S.focus);setMode(S.mode);
 }
+var TRASH='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';
+var SURE='<span class="confirm">Supprimer ?<button class="btn link" type="button" data-yes="1">Oui</button><button class="btn link" type="button" data-no="1">Non</button></span>';
+function trash(what){return '<button class="trash" type="button" data-del="1" title="Supprimer cette mesure" aria-label="Supprimer la mesure '+esc(what)+'">'+TRASH+"</button>";}
+function delHtml(c){return c.ligne!=null&&c.mesures.some(function(m){return m;})?trash(c.id):"";}
+/* poubelle d'une cote du plan : les cases restent dans la ligne, pour garder ce qui est tape ailleurs */
+function planDelete(b,tr){
+  var c=coteOf(tr.dataset.p),cell=$(".del",tr),ask=!!b.dataset.del;
+  if(b.dataset.yes){if(!S.busy)write({action:"supprimer",ligne:c.ligne,texte:c.texte,brouillon:planKey(),plan:c.id});return;}
+  tr.classList.toggle("ask",ask);cell.colSpan=ask?2:1;cell.innerHTML=ask?SURE:delHtml(c);$(ask?"[data-no]":"[data-del]",cell).focus();
+}
 function capturePlan(){var vals={};$$("#plan-rows tr").forEach(function(tr){vals[tr.dataset.p]={voulue:$("[data-v]",tr).value,mesures:$$("[data-r]",tr).map(function(i){return i.value;})};});return {temp:$("#p-temp").value,vals:vals};}
 function updatePlanRow(tr){
   var c=coteOf(tr.dataset.p),vals=[],bad=false,V=num($("[data-v]",tr).value);
   $("[data-v]",tr).setAttribute("aria-invalid",V>0?"false":"true");
   $$("[data-r]",tr).forEach(function(i){var v=num(i.value);var inv=v!==null&&!(v>0);i.setAttribute("aria-invalid",inv?"true":"false");if(inv)bad=true;else if(v!==null)vals.push(v);});
-  var h="";
+  var h="",known=c&&c.etat&&!S.planDrafts[planKey()],ok=known&&c.etat==="utilisee"?' <span class="flag ok" role="img" aria-label="prise en compte" title="prise en compte">✓</span>':"";
   if(bad)h='<span class="warn">nombre illisible</span>';
   else if(vals.length&&V>0){
     var mean=vals.reduce(function(a,b){return a+b;},0)/vals.length,dev=mean-V;
     var typo=Math.abs(dev)>S.etat.seuil_faute_mm,spread=vals.length>1&&(Math.max.apply(null,vals)-Math.min.apply(null,vals))>S.etat.seuil_ecart_mm;
-    h='<span class="'+(typo?"warn":"")+'">'+sfmt(dev,2)+' mm</span> <span class="muted">('+sfmt(100*dev/V,2)+" %)</span>";
+    h='<span class="'+(typo?"warn":"")+'">'+sfmt(dev,2)+' mm</span>'+ok+' <span class="muted">('+sfmt(100*dev/V,2)+" %)</span>";
     if(typo)h+='<br><span class="flag">faute de frappe ?</span>';else if(spread)h+='<br><span class="flag">lectures écartées</span>';
   }
-  if(c&&c.etat&&!S.planDrafts[planKey()]&&!bad)h+=c.etat==="utilisee"?' <span class="flag ok" role="img" aria-label="prise en compte" title="prise en compte">✓</span>':(h?"<br>":"")+'<span class="flag">mise de côté</span>';
+  if(known&&!bad&&c.etat!=="utilisee")h+=(h?"<br>":"")+'<span class="flag">mise de côté</span>';
   $(".dev",tr).innerHTML=h||'<span class="muted">—</span>';
 }
 function planValid(){
@@ -464,12 +486,11 @@ function drawPlan(pc,c){
   }
   var svg=$("#plan-svg");svg.setAttribute("viewBox","0 0 "+W+" "+H.toFixed(0));svg.innerHTML=h;
 }
-$("#p-export").addEventListener("change",function(e){openPlan(e.target.value);});
-function openPlan(id){S.exp=id;S.forget=null;S.piece=null;S.focus=null;hideLocks();renderPlan();var x=exportOf(id);if(x&&x.filament&&x.filament!==S.filament&&S.etat.filaments.indexOf(x.filament)>=0)send({action:"apprendre",vue:x.filament});}
+function openPlan(id){S.exp=id;S.forget=S.confirm=null;S.piece=null;S.focus=null;hideLocks();renderPlan();var x=exportOf(id);if(x&&x.filament&&x.filament!==S.filament&&S.etat.filaments.indexOf(x.filament)>=0)send({action:"apprendre",vue:x.filament});}
 $("#p-piece").addEventListener("change",function(e){S.piece=e.target.value;S.focus=null;hideLocks();renderPlan();});
 $("#plan-rows").addEventListener("input",function(e){var tr=e.target.closest("tr");S.planDrafts[planKey()]=capturePlan();updatePlanRow(tr);validatePlan();});
 $("#plan-rows").addEventListener("focusin",function(e){var id=e.target.closest("tr").dataset.p;if(id!==S.focus)pick(id);});
-$("#plan-rows").addEventListener("click",function(e){var tr=e.target.closest("tr");if(tr&&e.target.tagName!=="INPUT")$("[data-r]",tr).focus();});
+$("#plan-rows").addEventListener("click",function(e){var tr=e.target.closest("tr"),b=e.target.closest("button");if(b){planDelete(b,tr);return;}if(tr&&e.target.tagName!=="INPUT")$("[data-r]",tr).focus();});
 $("#plan-rows").addEventListener("keydown",function(e){if(e.key!=="Enter")return;e.preventDefault();
   if(S.mode==="step"){var own=$$("[data-r]",e.target.closest("tr")),k=own.indexOf(e.target);if(k>=0&&k<2){own[k+1].focus();own[k+1].select();}else step(1,true);return;}
   var ins=$$("[data-r]",$("#plan-rows")),i=ins.indexOf(e.target);if(i>=0&&i<ins.length-1){ins[i+1].focus();ins[i+1].select();}else $("#save-plan").focus();});
@@ -484,63 +505,52 @@ $("#plan-form").addEventListener("submit",function(e){
   write({action:"enregistrer_plan",id_export:S.exp,piece:S.piece,temp:c.temp.trim(),cotes:cotes});
 });
 
-/* ---------- mes impressions ---------- */
+/* ---------- liste des impressions, en-tete, mesures hors plan ---------- */
 function where(r){if(r.plan)return "plan, cote "+r.plan+" : "+whereRaw(r);return whereRaw(r);}
 function whereRaw(r){if(r.sens==="Z")return "hauteur totale";var s={X:"X",Y:"Y",D:"autre direction"}[r.sens]||"?";return (r.hauteur?"à "+r.hauteur+" mm, ":"")+s+", "+(r.cote==="int"?"trou":"extérieur");}
 function ownRow(r){
   var st=r.etat==="utilisee"?'<span class="used">oui</span>':(r.etat==="ignoree"?'<span class="ign">mise de côté</span><small>'+esc(r.note)+"</small>":(r.etat==="incomplete"?'<span class="muted">ligne incomplète</span>':'<span class="muted">—</span>'));
-  var del=S.confirm===r.ligne?'<span class="confirm">Supprimer ?<button class="btn link" type="button" data-yes="'+r.ligne+'">Oui</button><button class="btn link" type="button" data-no="1">Non</button></span>':'<button class="btn link" type="button" data-del="'+r.ligne+'" aria-label="Supprimer la mesure '+esc(r.piece)+" "+esc(where(r))+'">Supprimer</button>';
-  return "<tr><td>"+esc(where(r))+(r.id_export&&exportOf(r.id_export)?"":'<small class="muted" style="display:block">'+esc(r.date+" · "+shortName(r.piece))+"</small>")+(r.remarque&&!r.plan?'<small class="muted" style="display:block">'+esc(r.remarque)+"</small>":"")+'</td><td class="num">'+(r.voulue!=null?fmt(r.voulue,2):"—")+'</td><td class="num">'+(r.moyenne!=null?fmt(r.moyenne,3):"—")+'</td><td class="num">'+(r.ecart!=null?sfmt(r.ecart,2):"—")+'</td><td class="st">'+st+"</td><td>"+del+"</td></tr>";
+  var del=S.confirm===r.ligne?SURE:trash(shortName(r.piece)+" "+where(r));
+  return "<tr><td>"+esc(where(r))+(r.id_export&&exportOf(r.id_export)?"":'<small class="muted" style="display:block">'+esc(r.date+" · "+shortName(r.piece))+"</small>")+(r.remarque&&!r.plan?'<small class="muted" style="display:block">'+esc(r.remarque)+"</small>":"")+'</td><td class="num">'+(r.voulue!=null?fmt(r.voulue,2):"—")+'</td><td class="num">'+(r.moyenne!=null?fmt(r.moyenne,3):"—")+'</td><td class="num">'+(r.ecart!=null?sfmt(r.ecart,2):"—")+'</td><td class="st">'+st+'</td><td data-l="'+r.ligne+'">'+del+"</td></tr>";
 }
-/* retirer une impression des listes : dans Mesurer et dans Mes impressions */
 function forgetHtml(id){
-  var n=(S.etat.lectures_par_export||{})[id]||0;
+  var n=nRead(id);
   if(S.forget===id)return '<span class="confirm">'+(n?(n>1?"Retirer cette impression ? Ses "+n+" cotes déjà tapées seront effacées.":"Retirer cette impression ? Sa cote déjà tapée sera effacée."):"Retirer cette impression des listes ?")+'<button class="btn link" type="button" data-fyes="'+esc(id)+'">Oui, retirer</button><button class="btn link" type="button" data-fno="1">Non</button></span>';
-  return '<button class="btn link" type="button" data-fask="'+esc(id)+'" title="Pour une impression annulée : elle disparaît des listes">Retirer de la liste</button>';
+  return '<button class="btn link" type="button" data-fask="'+esc(id)+'" title="Pour une impression annulée : elle disparaît des listes">Retirer cette impression</button>';
 }
-function forgetClick(d){
-  if(d.fask){S.forget=d.fask;return "[data-fno]";}
-  if(d.fno){S.forget=null;return "[data-fask]";}
-  if(d.fyes&&!S.busy){S.forget=null;delete S.drafts[d.fyes];write({action:"oublier",id_export:d.fyes});}
-  return null;
+/* a gauche, les impressions ; a droite, l'en-tete de celle choisie et ses mesures hors plan */
+function renderImps(loose){
+  var g=[[],[],[]],top=$("#imps").scrollTop;
+  var item=function(id,title,sub){return '<button class="imp" type="button" data-imp="'+esc(id)+'" aria-current="'+(id===S.exp)+'"><b>'+esc(title)+"</b><small>"+esc(sub)+"</small></button>";};
+  S.etat.exports.forEach(function(e){g[nRead(e.id)?1:(pieces(e.id).length?0:2)].push(item(e.id,names(e),e.date+" · "+planState(e.id)));});
+  if(loose)g[1].push(item("-","Autres mesures",plural(loose,"cote","cotes")));
+  $("#imps").innerHTML=["À mesurer","Déjà mesurées","Sans plan de mesure"].map(function(t,i){return g[i].length?"<h2>"+t+"</h2>"+g[i].join(""):"";}).join("");
+  $("#imps").scrollTop=top;
+  var id=S.exp,e=exportOf(id),rows=id?otherRows(id):[],h="";
+  if(e){
+    h='<div class="row"><h2>'+esc(names(e))+'</h2><p class="muted">'+esc(e.date+" · "+(e.filament||e.matiere||"?")+(e.applique?"":" · plugin désactivé"))+"</p>";
+    if(e.objets.some(isTestName)&&$$("#groupe option").some(function(o){return o.value===id;}))h+='<button class="btn" type="button" data-tube="'+esc(id)+'">Voir ses 13 cotes</button>';
+    h+=forgetHtml(id)+"</div>";
+    if(e.proches)h+='<p class="warn">'+"Des pièces étaient trop proches sur le plateau ("+esc(e.proches[1].map(shortName).join(", "))+") : la simulation les a calculées comme une seule. Écarte-les d'au moins "+esc(e.proches[0])+" mm et réexporte.</p>";
+    if(!pieces(id).length&&!e.objets.some(isTestName))h+='<p class="muted">'+"Pas de plan pour cette impression. Pas grave : elle est quand même corrigée.</p>";
+  }else h='<h2>Autres mesures</h2><p class="muted">Impression sans le plugin, ou absente de la liste.</p>';
+  $("#imp-head").innerHTML=h;
+  $("#others").innerHTML=rows.length?(e?"<h3>Autres cotes de cette impression</h3>":"")+'<table><thead><tr><th scope="col">Mesure</th><th scope="col">Voulue</th><th scope="col">Moyenne</th><th scope="col">Écart</th><th scope="col">Prise en compte</th><th scope="col"><span hidden>Supprimer</span></th></tr></thead><tbody>'+rows.map(ownRow).join("")+"</tbody></table>":"";
 }
-function renderForget(){$("#plan-forget").innerHTML=S.exp?forgetHtml(S.exp):"";}
-$("#plan-forget").addEventListener("click",function(e){
-  var b=e.target.closest("button");if(!b)return;var f=forgetClick(b.dataset);
-  renderForget();if(f&&$(f,this))$(f,this).focus();
-});
-function impBody(id,rows,e){
-  var h='<div class="row">';
-  if(e&&pieces(id).length)h+='<button class="btn" type="button" data-plan="'+esc(id)+'">Mesurer ou corriger</button>';
-  if(e&&e.objets.some(isTestName)&&$('#groupe option[value="'+id+'"]'))h+='<button class="btn" type="button" data-tube="'+esc(id)+'">Voir ses 13 cotes</button>';
-  if(e)h+=forgetHtml(id);
-  h+="</div>";
-  if(e&&e.proches)h+='<p class="warn">'+"Des pièces étaient trop proches sur le plateau ("+esc(e.proches[1].map(shortName).join(", "))+") : la simulation les a calculées comme une seule. Écarte-les d'au moins "+esc(e.proches[0])+" mm et réexporte.</p>";
-  if(rows.length)h+='<table><thead><tr><th scope="col">Mesure</th><th scope="col">Voulue</th><th scope="col">Moyenne</th><th scope="col">Écart</th><th scope="col">Prise en compte</th><th scope="col"><span hidden>Supprimer</span></th></tr></thead><tbody>'+rows.map(ownRow).join("")+"</tbody></table>";
-  return h;
-}
-function impItem(id,title,sub,n,rows,e){
-  var open=S.open===id;
-  return '<li><button class="imp" type="button" data-imp="'+esc(id)+'" aria-expanded="'+open+'"><span class="chev" aria-hidden="true">›</span><b>'+esc(title)+"</b><span>"+esc(sub)+'</span><span class="cnt">'+(n?plural(n,"cote","cotes"):"—")+"</span></button>"+(open?'<div class="imp-body">'+impBody(id,rows,e)+"</div>":"")+"</li>";
-}
-function renderImps(){
-  var st=S.etat,by={},done=[],todo=[],loose=[];
-  st.mes_pieces.forEach(function(r){if(r.id_export&&exportOf(r.id_export))(by[r.id_export]=by[r.id_export]||[]).unshift(r);else loose.push(r);});
-  st.exports.forEach(function(e){var n=(st.lectures_par_export||{})[e.id]||0,li=impItem(e.id,names(e),e.date+" · "+(e.filament||e.matiere||"?")+(e.applique?"":" · plugin désactivé"),n,by[e.id]||[],e);(n?done:todo).push(li);});
-  if(loose.length)done.push(impItem("-","Autres mesures","impression sans le plugin, ou absente de la liste",loose.length,loose,null));
-  var wasOpen=$("#imps details")&&$("#imps details").open,list=function(a){return '<ul class="imps panel">'+a.join("")+"</ul>";};
-  $("#imps").innerHTML=(done.length?list(done):'<p class="muted">Aucune impression mesurée pour l\'instant.</p>')+(todo.length?"<details"+(wasOpen||!done.length?" open":"")+"><summary>"+plural(todo.length,"impression pas encore mesurée","impressions pas encore mesurées")+"</summary>"+list(todo)+"</details>":"");
-}
-$("#imps").addEventListener("click",function(e){
+$("#imps").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;openPlan(b.dataset.imp);$('#imps [aria-current=true]').focus();});
+$("#imp-head").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;var d=b.dataset,f=null;
-  if(d.imp!==undefined){S.open=S.open===d.imp?null:d.imp;S.confirm=S.forget=null;f='[data-imp="'+d.imp+'"]';}
-  else if(d.plan){openPlan(d.plan);showView("mesurer");return;}
-  else if(d.tube){S.groupe=d.tube;$("#groupe").value=d.tube;$("#tour-box").open=true;renderTest();$("#tour-box").scrollIntoView();return;}
-  else if(d.del!==undefined){S.confirm=Number(d.del);f="[data-yes]";}
-  else if(d.no!==undefined)S.confirm=null;
-  else if(d.yes!==undefined){var r=S.etat.mes_pieces.filter(function(x){return x.ligne===Number(d.yes);})[0];S.confirm=null;if(r&&!S.busy)write({action:"supprimer",ligne:r.ligne,texte:r.texte});}
-  else f=forgetClick(d);
-  renderImps();if(f&&$(f,this))$(f,this).focus();
+  if(d.tube){S.groupe=d.tube;$("#groupe").value=d.tube;$("#tour-box").open=true;renderTest();$("#tour-box").scrollIntoView();return;}
+  if(d.fask){S.forget=d.fask;f="[data-fno]";}
+  else if(d.fno){S.forget=null;f="[data-fask]";}
+  else if(d.fyes){if(S.busy)return;S.forget=null;delete S.drafts[d.fyes];write({action:"oublier",id_export:d.fyes});}
+  renderImps(otherRows("-").length);if(f)$(f,this).focus();
+});
+$("#others").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;var n=Number(b.closest("td").dataset.l),r=S.etat.mes_pieces.filter(function(x){return x.ligne===n;})[0];
+  S.confirm=b.dataset.del?n:null;
+  if(b.dataset.yes&&r&&!S.busy)write({action:"supprimer",ligne:r.ligne,texte:r.texte});
+  renderImps(otherRows("-").length);var td=$('td[data-l="'+n+'"]',this);if(td)$(b.dataset.del?"[data-no]":"[data-del]",td).focus();
 });
 
 /* ---------- cote libre ---------- */
@@ -562,7 +572,7 @@ function exportChanged(){
   if(!id&&!$("#o-date").value)$("#o-date").value=new Date().toISOString().slice(0,10);
 }
 $("#o-export").addEventListener("change",exportChanged);
-$("#free-open").addEventListener("click",function(){var z=$("#free-zone");z.hidden=!z.hidden;if(!z.hidden){if(S.open&&exportOf(S.open)&&$$("#o-export option").some(function(o){return o.value===S.open;})){$("#o-export").value=S.open;exportChanged();}$("#o-export").focus();}});
+$("#free-open").addEventListener("click",function(){var z=$("#free-zone");z.hidden=!z.hidden;if(!z.hidden){if($$("#o-export option").some(function(o){return o.value===S.exp;})){$("#o-export").value=S.exp;exportChanged();}$("#o-export").focus();}});
 function sensChanged(){var z=$("#o-sens").value==="Z";$("#o-hauteur").disabled=z;$("#o-cote").disabled=z;if(z){$("#o-hauteur").value="";$("#o-cote").value="ext";}}
 $("#o-sens").addEventListener("change",sensChanged);
 function ownDev(){var V=num($("#o-voulue").value),vals=$$(".o-read").map(function(i){return num(i.value);}).filter(function(v){return v>0;});

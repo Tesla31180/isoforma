@@ -178,8 +178,8 @@ enregistre au meme format (Conserver le format actuel).
      changement sur l'imprimante (plateau, buse, autre machine), les anciennes mesures
      decrivent une imprimante qui n'existe plus : bouton "Repartir de zero" dans la partie
      "Reglages" de l'onglet (l'ancien fichier est garde a cote, sous un nom date).
-   - Une impression annulee attend toujours ses mesures dans la liste : bouton "Retirer de
-     la liste", dans la partie "Mes impressions" de l'onglet.
+   - Une impression annulee attend toujours ses mesures dans la liste : bouton "Retirer
+     cette impression", dans la partie "Mesurer" de l'onglet.
 
 3. Tes propres pieces
    Le plus simple : la partie "Mesurer" de l'onglet Mesures d'Orca. A chaque
@@ -187,7 +187,7 @@ enregistre au meme format (Conserver le format actuel).
    sur un plan de CAO) avec jusqu'a 8 cotes (12 pour la piece test) choisies pour lui apprendre le plus : endroit, sens,
    becs exterieurs ou interieurs, et pourquoi. Tape tes lectures a cote du dessin. Une cote du
    plan que tu ne peux pas mesurer : laisse-la vide. Pour une autre cote : "Ajouter une
-   cote libre", dans "Mes impressions". Dans
+   cote libre", en haut de "Mesurer". Dans
    mesures.csv, ajoute une ligne par cote : date, matiere, filament (nom du profil dans Orca, facultatif),
    nom de la piece dans Orca, hauteur de la mesure (mm), sens (X, Y, D pour un diametre
    quelconque, Z pour une hauteur totale), cote (ext ou int pour un trou), cote voulue, tes
@@ -284,8 +284,8 @@ format (Keep current format).
      big change on the printer (bed, nozzle, another machine), the old readings describe a
      printer that no longer exists: "Start from scratch" button in the "Settings"
      section of the tab (the old file is kept alongside, under a dated name).
-   - A cancelled print still waits for its readings in the list: "Remove from the list"
-     button, in the "My prints" section of the tab.
+   - A cancelled print still waits for its readings in the list: "Remove this print"
+     button, in the "Measure" section of the tab.
 
 3. Your own parts
    The easiest way: the "Measure" section of the Measurements tab of Orca. At each
@@ -293,7 +293,7 @@ format (Keep current format).
    like a CAD drawing) with up to 8 dimensions (12 for the test part) chosen to teach it the most: place,
    direction, outside or inside jaws, and why. Type your readings next to the drawing. A
    dimension of the plan that you cannot measure: leave it empty. For another dimension:
-   "Add a free dimension", in "My prints". In mesures.csv, add
+   "Add a free dimension", at the top of "Measure". In mesures.csv, add
    one line per dimension: date, matiere (material), filament (profile name in Orca,
    optional), name of the part in Orca, height of the reading (mm), sens (X, Y, D for any
    diameter, Z for a total height), cote (ext, or int for a hole), intended dimension, your

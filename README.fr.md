@@ -6,7 +6,7 @@
 
 Le plastique rétrécit en refroidissant. IsoForma calcule, pour chaque point de ta pièce, de combien il va bouger, et l'imprime d'avance à l'opposé. Une fois froide, la pièce a la forme et les dimensions de ton modèle 3D. C'est automatique : tu exportes ton G-code comme d'habitude.
 
-Version 0.18.2 · Licence GNU GPL v3 · Auteurs : Tesla31 (pour l'idée) et notre ami Claude pour le code
+Version 0.19.0 · Licence GNU GPL v3 · Auteurs : Tesla31 (pour l'idée) et notre ami Claude pour le code
 
 ## Ce qu'il fait
 
@@ -38,7 +38,7 @@ IsoForma marche sans aucune mesure, à partir de la physique et des valeurs publ
 
 Un pied à coulisse classique de 150 mm suffit : les plans ne demandent que ce que ses mâchoires atteignent.
 
-L'onglet a cinq parties : **Mesurer** (le tableau et le dessin côte à côte), **Mes impressions**, **Précision**, **Guide** et **Réglages**.
+L'onglet a quatre parties : **Mesurer** (la liste des impressions, les cotes à taper ou supprimer, et le dessin), **Précision**, **Guide** et **Réglages**.
 
 Un nouveau filament part de ce que sa matière a déjà appris : « PLA bois » part de ton PLA mesuré. Une matière jamais mesurée part de la simulation brute. Les versions chargées de fibres (CF, GF) comptent à part.
 

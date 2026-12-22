@@ -415,7 +415,7 @@ def _plans(paths, journal, table, notes, used):
                 d = measure_plan.localize(d)
                 i, row = filled.get((p["id"], name.lower(), d.get("id")), (None, {}))
                 temp = temp or (row.get("temp_mesure_c") or "").strip()
-                cotes.append(dict(d, ligne=i, mesures=_readings(row),
+                cotes.append(dict(d, ligne=i, texte=table.lines[i] if i is not None else "", mesures=_readings(row),
                                   voulue=mf.num(row.get("cote_voulue_mm")) or d.get("voulue"),
                                   voulue_plan=d.get("voulue"),
                                   etat=_status(i, notes, used) if i is not None else "", note=notes.get(i, "")))

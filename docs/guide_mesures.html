@@ -39,7 +39,7 @@
 <body>
 
 <h1>IsoForma – Guide des mesures</h1>
-<p class="sub">Version 0.18.2 · Comment mesurer tes pièces, taper tes mesures dans l'onglet <b>IsoForma Mesures</b> d'Orca et lire ce que le plugin a appris.</p>
+<p class="sub">Version 0.19.0 · Comment mesurer tes pièces, taper tes mesures dans l'onglet <b>IsoForma Mesures</b> d'Orca et lire ce que le plugin a appris.</p>
 
 <div class="box">
 <p><b>En bref.</b> Le plugin prévoit le retrait de chaque pièce par simulation, sans rien te demander. Il marche sans aucune mesure, mais <b>ce sont tes mesures qui le rendent précis</b> : elles lui apprennent ton filament et ton imprimante, corrigent ses valeurs de départ et lui permettent de vérifier lui-même son erreur. Tu les tapes dans l'onglet <b>« IsoForma Mesures »</b>, en haut de la fenêtre principale d'Orca, et il apprend tout de suite, <b>filament par filament</b> (il reconnaît le nom du profil de filament dans Orca). <b>Une seule pièce test par filament</b> : <code>isoforma_piece_test.stl</code>, que le plugin crée lui-même (partie 2). Bien mesurée, elle suffit pour un premier essai réussi sur tes propres pièces. Ensuite, <b>mesure une de tes pièces de temps en temps</b> : le plugin dessine pour elle un plan de mesure, et chaque mesure affine la simulation.</p>
@@ -125,10 +125,9 @@
 </div>
 
 <h2>3. L'onglet Mesures</h2>
-<p>Ouvre l'onglet <b>« IsoForma Mesures »</b> en haut de la fenêtre d'Orca. Il a cinq parties, en haut de la page :</p>
+<p>Ouvre l'onglet <b>« IsoForma Mesures »</b> en haut de la fenêtre d'Orca. Il a quatre parties, en haut de la page :</p>
 <ul>
-  <li><b>Mesurer</b> : choisir une impression et taper ses lectures, avec le dessin juste à côté. C'est aussi là qu'on charge la pièce test.</li>
-  <li><b>Mes impressions</b> : une ligne par impression, à ouvrir pour revoir, corriger ou retirer ses mesures.</li>
+  <li><b>Mesurer</b> : la liste de tes impressions à gauche ; à droite, les cotes de celle que tu choisis, à taper, corriger ou supprimer, avec le dessin juste à côté. C'est aussi là qu'on charge la pièce test.</li>
   <li><b>Précision</b> : l'« Erreur vérifiée », ce que chaque filament a appris et ce que le plugin a vu sur ton imprimante.</li>
   <li><b>Guide</b> : ce guide.</li>
   <li><b>Réglages</b> : la langue, le dossier de tes fichiers et « Repartir de zéro ».</li>
@@ -136,7 +135,7 @@
 <h3>Mesurer, pas à pas</h3>
 <p>Les gestes sont les mêmes pour la pièce test et pour tes pièces.</p>
 <ol>
-  <li><b>Impression à mesurer</b> : choisis l'export que tu as imprimé. Le plus récent est proposé d'abord.</li>
+  <li><b>À gauche</b>, clique sur l'impression à mesurer. Celles qui attendent leurs mesures sont en haut, les autres en dessous ; la plus récente est proposée d'abord.</li>
   <li><b>Clique dans une case</b> : le dessin, à droite, montre la coupe et où poser le pied à coulisse, et le texte au-dessus dit comment. Tu préfères ne voir qu'une cote ? Clique sur <b>« Une à la fois »</b>.</li>
   <li><b>Tape tes lectures</b>, avec une virgule ou un point. La colonne <b>Écart</b> se remplit tout de suite. « faute de frappe ? » s'affiche si une lecture est très loin de la cote voulue, « lectures écartées » si tes 3 lectures ne se ressemblent pas.</li>
   <li><b>Température</b> : celle de la pièce quand tu mesures (celle de ton atelier si la pièce y est depuis 1 heure).</li>
@@ -146,7 +145,8 @@
 <p><b>L'écrasement de la première couche.</b> La hauteur totale dit aussi de combien ta première couche est écrasée : la pièce sort plus basse que la hauteur tranchée, de la même quantité quelle que soit sa taille. Quand les 2 dernières impressions mesurées d'un filament donnent le même écrasement, à 0,04 mm près, le plugin monte d'autant les couches au-dessus de la première, petit à petit sur les premiers millimètres, avec la matière qui va avec. La première couche reste écrasée pour l'accroche, et la pièce sort à la hauteur tranchée. Les traits en X et en Y ne changent pas. Si tu retouches le Z offset, les hauteurs suivantes ne concordent plus : le plugin arrête de compenser jusqu'à ce que 2 nouvelles impressions concordent. Au-delà de 0,30 mm, il ne compense pas et te conseille de régler le Z offset. Pour tomber pile sur la hauteur du modèle, active aussi <b>« Precise Z height »</b> dans Orca (Process, onglet Quality, groupe Precision, en mode Advanced) : sans elle, la pièce s'arrête à la couche la plus proche (40,08 mm pour 40). Orca la dit expérimentale et déconseille de l'utiliser avec une tour de purge. L'onglet montre l'écrasement dans la case <b>« Écrasement 1re couche »</b>.</p>
 <p>La partie <b>Précision</b> se met à jour à chaque enregistrement, avec le même texte que le rapport (partie 5). Si LibreOffice Calc a le fichier <code>mesures.csv</code> ouvert, l'onglet refuse d'écrire, pour ne pas perdre ce que tu y as tapé : ferme Calc, ou clique sur « Enregistrer quand même ».</p>
 
-<p><b>Une impression annulée</b> (exportée, lancée puis arrêtée) reste dans la liste en attendant ses mesures : choisis-la dans <b>Mesurer</b>, clique sur <b>« Retirer de la liste »</b> sous le tableau, puis confirme (le même bouton est dans <b>Mes impressions</b>). Ses cotes à remplir et son plan disparaissent ; si tu avais déjà tapé des lectures pour cette impression, la confirmation te dit combien seront effacées.</p>
+<p><b>Une impression annulée</b> (exportée, lancée puis arrêtée) reste dans la liste en attendant ses mesures : choisis-la dans <b>Mesurer</b>, clique sur <b>« Retirer cette impression »</b> en haut à droite, puis confirme. Ses cotes à remplir et son plan disparaissent ; si tu avais déjà tapé des lectures pour cette impression, la confirmation te dit combien seront effacées.</p>
+<p><b>Une mesure à supprimer</b> : clique sur la poubelle au bout de sa ligne, puis confirme.</p>
 <p><b>« Repartir de zéro »</b>, dans Réglages : après un gros changement sur ton imprimante (plateau, buse, autre machine), ce bouton efface toutes tes mesures, après confirmation. L'apprentissage repart de la physique seule. Par précaution, l'ancien fichier est gardé dans le dossier de données du plugin, sous un nom daté (<code>mesures_avant_2026-12-06_1652.csv</code> par exemple) : le plugin ne le lit plus, tu peux l'effacer toi-même. Tes impressions et leurs plans de mesure restent dans les listes.</p>
 
 <h2>4. Tes propres pièces : le plan de mesure</h2>
@@ -175,7 +175,7 @@
 </ol>
 <ul>
   <li>Une cote du plan que tu ne peux pas mesurer : laisse-la vide, les autres servent quand même.</li>
-  <li>Pour une autre cote, mesurée où tu veux : le bouton <b>« Ajouter une cote libre »</b>, dans <b>Mes impressions</b>. Donne la hauteur au-dessus du plateau, le sens (X, Y, autre direction, ou hauteur totale), extérieur ou trou, la forme mesurée et la cote voulue. Si tu mesures le diamètre d'un rond (cylindre, trou rond), choisis <b>Forme mesurée : Rond (diamètre)</b> : le plugin sait alors que cette lecture renseigne le resserrement des ronds, et le mot « rond » est noté dans la remarque. Une cote tapée ici à 1 ou 2 mm sous un dessus (ou au-dessus du bas) est reconnue comme une lecture « juste à côté du bord » : donne simplement sa hauteur, par exemple 10,8 mm pour un dessus à 12 mm. Tu peux ainsi mesurer une pièce déjà imprimée, sans la refaire.</li>
+  <li>Pour une autre cote, mesurée où tu veux : le bouton <b>« Ajouter une cote libre »</b>, en haut de <b>Mesurer</b>. Donne la hauteur au-dessus du plateau, le sens (X, Y, autre direction, ou hauteur totale), extérieur ou trou, la forme mesurée et la cote voulue. Si tu mesures le diamètre d'un rond (cylindre, trou rond), choisis <b>Forme mesurée : Rond (diamètre)</b> : le plugin sait alors que cette lecture renseigne le resserrement des ronds, et le mot « rond » est noté dans la remarque. Une cote tapée ici à 1 ou 2 mm sous un dessus (ou au-dessus du bas) est reconnue comme une lecture « juste à côté du bord » : donne simplement sa hauteur, par exemple 10,8 mm pour un dessus à 12 mm. Tu peux ainsi mesurer une pièce déjà imprimée, sans la refaire.</li>
   <li>Une pièce de moins de 50 mm apprend peu : son retrait est plus petit que la précision d'un pied à coulisse.</li>
   <li>Une pièce imprimée sans le plugin compte aussi.</li>
 </ul>
@@ -276,9 +276,9 @@
 <h3>Mes axes ont été réglés en mesurant une pièce imprimée</h3>
 <p>Remets la valeur théorique de rotation_distance (40 pour une courroie GT2 et une poulie de 20 dents, le pas de la vis pour une vis). Sinon, une partie du retrait du plastique est cachée dans ce réglage, et le plugin compenserait deux fois.</p>
 <h3>Je change rotation_distance dans Klipper, la buse, le plateau ou de machine</h3>
-<p>Les anciennes mesures décrivent l'ancienne machine : bouton <b>« Repartir de zéro »</b> dans Réglages (partie 3). Pour n'en retirer que quelques-unes : bouton « Supprimer » dans <b>Mes impressions</b>.</p>
+<p>Les anciennes mesures décrivent l'ancienne machine : bouton <b>« Repartir de zéro »</b> dans Réglages (partie 3). Pour n'en retirer que quelques-unes : la poubelle au bout de leur ligne, dans <b>Mesurer</b>.</p>
 <h3>J'ai annulé une impression : elle attend toujours ses mesures</h3>
-<p>Dans <b>Mesurer</b> ou <b>Mes impressions</b>, clique sur « Retirer de la liste », puis confirme (partie 3). Le calcul n'est pas touché.</p>
+<p>Dans <b>Mesurer</b>, clique sur « Retirer cette impression », puis confirme (partie 3). Le calcul n'est pas touché.</p>
 <h3>Mesurer beaucoup risque-t-il de dérégler le plugin ?</h3>
 <p>Non : plus il a de mesures, plus il est sûr. Il calcule ta précision de lecture, ne prend pas l'écart normal entre deux impressions pour une erreur, et met de côté une mesure qui sort franchement du lot. Les erreurs au hasard se compensent. Ce qui peut le tromper, c'est une erreur <b>toujours dans le même sens</b> : serrer toujours trop fort, mesurer une pièce encore tiède, un pied à coulisse mal remis à zéro. Garde les mêmes gestes, et attends bien 1 heure.</p>
 <h3>Faut-il mesurer chaque pièce ?</h3>

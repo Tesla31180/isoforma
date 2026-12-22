@@ -2,7 +2,7 @@
 tools/make_guide_module.py a partir de docs/guide_mesures_en.html : ne pas le modifier a la main."""
 
 GUIDE_HTML_EN = r'''<nav class="g-toc" aria-label="Sommaire"><ol><li><a href="#g1">Installing the plugin</a></li><li><a href="#g2">1. The plugin files</a></li><li><a href="#g3">2. The test part, step by step</a></li><li><a href="#g4">3. The Measurements tab</a></li><li><a href="#g5">4. Your own parts: the measuring plan</a></li><li><a href="#g6">5. Reading what the plugin has learned</a></li><li><a href="#g7">6. mesures.csv with LibreOffice Calc (optional)</a></li><li><a href="#g8">7. Frequently asked questions</a></li></ol></nav>
-<p class="sub">Version 0.18.2 · How to measure your parts, enter your readings in the <b>IsoForma Measurements</b> tab of Orca and read what the plugin has learned.</p>
+<p class="sub">Version 0.19.0 · How to measure your parts, enter your readings in the <b>IsoForma Measurements</b> tab of Orca and read what the plugin has learned.</p>
 
 <div class="box">
 <p><b>In short.</b> The plugin predicts the shrinkage of each part by simulation, without asking you anything. It works without any reading, but <b>your readings are what make it precise</b>: they teach it your filament and your printer, correct its starting values and let it check its own error. You type them in the <b>“IsoForma Measurements”</b> tab, at the top of Orca's main window, and it learns right away. It learns <b>filament by filament</b>, recognising the name of the filament profile in Orca. <b>A single test part per filament</b>: <code>isoforma_piece_test.stl</code>, which the plugin creates by itself (section 2). Measured well, it is enough for a successful first try on your own parts. After that, <b>measure one of your parts from time to time</b>: the plugin draws a measuring plan for it, and each reading refines the simulation.</p>
@@ -82,10 +82,9 @@ GUIDE_HTML_EN = r'''<nav class="g-toc" aria-label="Sommaire"><ol><li><a href="#g
 </div>
 
 <h3 class="g-h" id="g4">3. The Measurements tab</h3>
-<p>Open the <b>“IsoForma Measurements”</b> tab at the top of Orca's window. It has five sections, at the top of the page:</p>
+<p>Open the <b>“IsoForma Measurements”</b> tab at the top of Orca's window. It has four sections, at the top of the page:</p>
 <ul>
-  <li><b>Measure</b>: choose a print and type its readings, with the drawing right next to them. This is also where you load the test part.</li>
-  <li><b>My prints</b>: one line per print, to open to look at, correct or remove its readings.</li>
+  <li><b>Measure</b>: the list of your prints on the left; on the right, the dimensions of the one you choose, to type, correct or delete, with the drawing right next to them. This is also where you load the test part.</li>
   <li><b>Precision</b>: the “Checked error”, what each filament has learned and what the plugin has seen on your printer.</li>
   <li><b>Guide</b>: this guide.</li>
   <li><b>Settings</b>: the language, the folder of your files and “Start from scratch”.</li>
@@ -93,7 +92,7 @@ GUIDE_HTML_EN = r'''<nav class="g-toc" aria-label="Sommaire"><ol><li><a href="#g
 <h4>Measuring, step by step</h4>
 <p>The steps are the same for the test part and for your own parts.</p>
 <ol>
-  <li><b>Print to measure</b>: choose the export you printed. The most recent one is offered first.</li>
+  <li><b>On the left</b>, click the print to measure. Those waiting for their readings are at the top, the others below; the most recent one is offered first.</li>
   <li><b>Click in a box</b>: the drawing, on the right, shows the section and where to place the caliper, and the text above says how. Prefer to see a single dimension? Click <b>“One at a time”</b>.</li>
   <li><b>Type your readings</b>, with a comma or a point. The <b>Deviation</b> column fills in right away. “typing mistake?” shows up if a reading is very far from the intended dimension, “readings far apart” if your 3 readings do not agree.</li>
   <li><b>Temperature</b>: that of the room when you measure (your workshop's if the part has been there for 1 hour).</li>
@@ -103,7 +102,8 @@ GUIDE_HTML_EN = r'''<nav class="g-toc" aria-label="Sommaire"><ol><li><a href="#g
 <p><b>First layer squish.</b> The total height also tells how much your first layer is squished: the part comes out shorter than the sliced height, by the same amount whatever its size. When the last 2 measured prints of a filament give the same squish, within 0.04 mm, the plugin raises the layers above the first one by that amount, little by little over the first millimetres, with the matching material. The first layer stays squished for adhesion, and the part comes out at the sliced height. The X and Y lines do not change. If you adjust the Z offset, the next heights no longer agree: the plugin stops making up for it until 2 new prints agree. Beyond 0.30 mm, it does not make up for it and advises you to adjust the Z offset. To land exactly on the model height, also turn on <b>“Precise Z height”</b> in Orca (Process, Quality tab, Precision group, in Advanced mode): without it, the part stops at the nearest layer (40.08 mm for 40). Orca calls it experimental and advises against using it with a prime tower. The tab shows the squish in the <b>“First layer squish”</b> box.</p>
 <p>The <b>Precision</b> section is updated at each save, with the same text as the report (section 5). If LibreOffice Calc has the file <code>mesures.csv</code> open, the tab refuses to write, so as not to lose what you typed there: close Calc, or click “Save anyway”.</p>
 
-<p><b>A cancelled print</b> (exported, started then stopped) stays in the list waiting for its readings: choose it in <b>Measure</b>, click <b>“Remove from the list”</b> below the table, then confirm (the same button is in <b>My prints</b>). Its dimensions to fill in and its plan disappear; if you had already typed readings for this print, the confirmation tells you how many will be deleted.</p>
+<p><b>A cancelled print</b> (exported, started then stopped) stays in the list waiting for its readings: choose it in <b>Measure</b>, click <b>“Remove this print”</b> at the top right, then confirm. Its dimensions to fill in and its plan disappear; if you had already typed readings for this print, the confirmation tells you how many will be deleted.</p>
+<p><b>A reading to delete</b>: click the bin at the end of its line, then confirm.</p>
 <p><b>“Start from scratch”</b>, in Settings: after a big change on your printer (bed, nozzle, another machine), this button deletes all your readings, after confirmation. Learning starts again from physics alone. As a precaution, the old file is kept in the plugin's data folder under a dated name (<code>mesures_avant_2026-12-06_1652.csv</code> for example): the plugin no longer reads it, you can delete it yourself. Your prints and their measuring plans stay in the lists.</p>
 
 <h3 class="g-h" id="g5">4. Your own parts: the measuring plan</h3>
@@ -129,7 +129,7 @@ GUIDE_HTML_EN = r'''<nav class="g-toc" aria-label="Sommaire"><ol><li><a href="#g
 </ol>
 <ul>
   <li>A dimension of the plan that you cannot measure: leave it empty, the others are still useful.</li>
-  <li>For another dimension, measured wherever you like: the <b>“Add a free dimension”</b> button, in <b>My prints</b>. Give the height above the bed, the direction (X, Y, other direction, or total height), outside or hole, the measured shape and the intended dimension. If you measure the diameter of a round (cylinder, round hole), choose <b>Measured shape: Round (diameter)</b>: the plugin then knows that this reading tells it about the tightening of rounds, and the word “round” is written in the note. A dimension typed here 1 or 2 mm under a top surface (or above the bottom) is recognised as a reading “right next to the edge”: just give its height, for example 10.8 mm for a top at 12 mm. This way you can measure a part that is already printed, without printing it again.</li>
+  <li>For another dimension, measured wherever you like: the <b>“Add a free dimension”</b> button, at the top of <b>Measure</b>. Give the height above the bed, the direction (X, Y, other direction, or total height), outside or hole, the measured shape and the intended dimension. If you measure the diameter of a round (cylinder, round hole), choose <b>Measured shape: Round (diameter)</b>: the plugin then knows that this reading tells it about the tightening of rounds, and the word “round” is written in the note. A dimension typed here 1 or 2 mm under a top surface (or above the bottom) is recognised as a reading “right next to the edge”: just give its height, for example 10.8 mm for a top at 12 mm. This way you can measure a part that is already printed, without printing it again.</li>
   <li>A part smaller than 50 mm teaches little: its shrinkage is smaller than the precision of a caliper.</li>
   <li>A part printed without the plugin counts too.</li>
 </ul>
@@ -228,9 +228,9 @@ GUIDE_HTML_EN = r'''<nav class="g-toc" aria-label="Sommaire"><ol><li><a href="#g
 <h4>My axes were tuned by measuring a printed part</h4>
 <p>Put the theoretical value of rotation_distance back (40 for a GT2 belt and a 20-tooth pulley, the screw lead for a leadscrew). Otherwise, part of the plastic's shrinkage is hidden in this setting, and the plugin would compensate twice.</p>
 <h4>I change rotation_distance in Klipper, the nozzle, the bed or the machine</h4>
-<p>The old readings describe the old machine: <b>“Start from scratch”</b> button in Settings (section 3). To remove only a few: “Delete” button in <b>My prints</b>.</p>
+<p>The old readings describe the old machine: <b>“Start from scratch”</b> button in Settings (section 3). To remove only a few: the bin at the end of their line, in <b>Measure</b>.</p>
 <h4>I cancelled a print: it is still waiting for its readings</h4>
-<p>In <b>Measure</b> or <b>My prints</b>, click “Remove from the list”, then confirm (section 3). The calculation is not affected.</p>
+<p>In <b>Measure</b>, click “Remove this print”, then confirm (section 3). The calculation is not affected.</p>
 <h4>Can measuring a lot throw the plugin off?</h4>
 <p>No: the more readings it has, the surer it is. It works out your reading precision, does not mistake the normal difference between two prints for an error, and sets aside a reading that is clearly off. Random errors cancel out. What can mislead it is an error <b>always in the same direction</b>: always squeezing too hard, measuring a part that is still warm, a caliper not set back to zero. Keep the same gestures, and do wait 1 hour.</p>
 <h4>Do I have to measure every part?</h4>
